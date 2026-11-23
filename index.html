@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عسل مناحل أحمد بن صبحي - لوحة متابعة المبيعات</title>
+    <title>عسل مناحل أحمد بن صبحي - لوحة المتابعة والموردين</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
         body { background-color: #f4f6f9; color: #1e293b; padding-bottom: 30px; }
         .header {
             background: linear-gradient(135deg, #b45309, #78350f);
-            color: #fff; text-align: center; padding: 20px 15px;
+            color: #fff; text-align: center; padding: 18px 15px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
         .header h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
@@ -20,15 +20,25 @@
             border-radius: 20px; font-size: 0.75rem; font-weight: 700;
             background: rgba(255,255,255,0.18); color: #fef3c7;
         }
-        .container { max-width: 650px; margin: 15px auto; padding: 0 12px; }
+        .container { max-width: 650px; margin: 14px auto; padding: 0 12px; }
+        .main-nav {
+            display: flex; gap: 8px; background: #0f172a; padding: 6px;
+            border-radius: 12px; margin-bottom: 14px; box-shadow: 0 3px 8px rgba(15,23,42,0.18);
+        }
+        .main-nav-btn {
+            flex: 1; padding: 11px 8px; border: none; border-radius: 9px;
+            font-weight: 800; font-size: 0.92rem; cursor: pointer;
+            background: transparent; color: #cbd5e1; transition: 0.2s;
+        }
+        .main-nav-btn.active { background: #f59e0b; color: #0f172a; }
         .card {
             background: #fff; border-radius: 14px; padding: 16px;
             margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
-        .tabs { display: flex; gap: 8px; background: #fef3c7; padding: 6px; border-radius: 10px; margin-bottom: 14px; }
+        .tabs { display: flex; gap: 6px; background: #fef3c7; padding: 6px; border-radius: 10px; margin-bottom: 14px; }
         .tab-btn {
-            flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 700;
-            font-size: 0.9rem; cursor: pointer; background: transparent; color: #78350f; transition: 0.2s;
+            flex: 1; padding: 9px 6px; border: none; border-radius: 8px; font-weight: 700;
+            font-size: 0.86rem; cursor: pointer; background: transparent; color: #78350f; transition: 0.2s;
         }
         .tab-btn.active { background: #92400e; color: #fff; }
         label { display: block; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 5px; }
@@ -45,8 +55,11 @@
             background: #ecfdf5; border: 1.5px solid #a7f3d0; text-align: center;
             padding: 18px; border-radius: 14px; margin-bottom: 12px;
         }
+        .kpi-main.sup { background: #fffbeb; border-color: #fde68a; }
         .kpi-main .title { font-size: 0.92rem; color: #065f46; font-weight: 700; }
+        .kpi-main.sup .title { color: #92400e; }
         .kpi-main .val { font-size: 2rem; font-weight: 800; color: #059669; margin-top: 4px; }
+        .kpi-main.sup .val { color: #b45309; }
         .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
         .kpi-box {
             background: #fff; border-radius: 12px; padding: 14px 10px; text-align: center;
@@ -62,9 +75,9 @@
         .kpi-box.insta .val { color: #6d28d9; }
         .kpi-box .sub { font-size: 0.75rem; color: #64748b; margin-top: 3px; font-weight: 600; }
         .sec-title { font-size: 1rem; font-weight: 800; color: #1e293b; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-        th { background: #fef3c7; color: #78350f; padding: 10px 8px; text-align: right; font-weight: 700; }
-        td { padding: 10px 8px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        th { background: #fef3c7; color: #78350f; padding: 9px 7px; text-align: right; font-weight: 700; }
+        td { padding: 9px 7px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
         .badge-branch {
             display: inline-block; background: #fef3c7; color: #92400e;
             padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px;
@@ -83,6 +96,7 @@
         .unit-txt { font-size: 0.75rem; color: #64748b; font-weight: 600; }
         .amount-pos { color: #059669; font-weight: 800; white-space: nowrap; }
         .amount-neg { color: #dc2626; font-weight: 800; white-space: nowrap; }
+        .amount-sup { color: #b45309; font-weight: 800; white-space: nowrap; }
         .time-txt { font-size: 0.75rem; color: #64748b; }
     </style>
 </head>
@@ -90,99 +104,202 @@
 
 <div class="header">
     <h1>🍯 عسل مناحل أحمد بن صبحي</h1>
-    <p>لوحة متابعة مبيعات الفروع الستة لحظة بلحظة</p>
+    <p>لوحة متابعة مبيعات الفروع وحساب الموردين لحظة بلحظة</p>
     <div class="sync-badge" id="syncStatus">⏳ جاري الاتصال بالسحابة...</div>
 </div>
 
 <div class="container">
-    <div class="card">
-        <div class="tabs">
-            <button class="tab-btn active" id="btnDay" onclick="setMode('day')">📅 تقرير يوم محدد</button>
-            <button class="tab-btn" id="btnMonth" onclick="setMode('month')">📆 تقرير الشهر بالكامل</button>
-        </div>
-
-        <label>🏢 اختر الفرع:</label>
-        <select id="branchSelect" onchange="loadData()">
-            <option value="ALL" selected>جميع الفروع (الإجمالي العام)</option>
-            <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
-            <option value="فرع 6 أكتوبر (الحي الأول)">فرع 6 أكتوبر (الحي الأول)</option>
-            <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
-            <option value="فرع المقطم">فرع المقطم</option>
-            <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
-            <option value="فرع المنوفية">فرع المنوفية</option>
-        </select>
-
-        <div id="dayPickerWrap">
-            <label>📅 اختر التاريخ:</label>
-            <input type="date" id="dateInput" onchange="loadData()">
-        </div>
-
-        <div id="monthPickerWrap" style="display:none;">
-            <label>📆 اختر الشهر:</label>
-            <input type="month" id="monthInput" onchange="loadData()">
-        </div>
-
-        <button class="btn-refresh" onclick="loadData()">🔄 تحديث البيانات الآن</button>
+    <!-- التبديل الرئيسي بين مبيعات الفروع وحساب الموردين -->
+    <div class="main-nav">
+        <button class="main-nav-btn active" id="navSalesBtn" onclick="switchSection('sales')">📊 مبيعات الفروع</button>
+        <button class="main-nav-btn" id="navSuppliersBtn" onclick="switchSection('suppliers')">🚚 حساب الموردين</button>
     </div>
 
-    <div class="kpi-main">
-        <div class="title" id="netLabel">صافي مبيعات اليوم</div>
-        <div class="val" id="netTotal">0.00 ج.م</div>
+    <!-- ==================== قسم مبيعات الفروع ==================== -->
+    <div id="salesSection">
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" id="btnDay" onclick="setMode('day')">📅 تقرير يوم محدد</button>
+                <button class="tab-btn" id="btnMonth" onclick="setMode('month')">📆 تقرير الشهر بالكامل</button>
+            </div>
+
+            <label>🏢 اختر الفرع:</label>
+            <select id="branchSelect" onchange="loadData()">
+                <option value="ALL" selected>جميع الفروع (الإجمالي العام)</option>
+                <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
+                <option value="فرع 6 أكتوبر (الحي الأول)">فرع 6 أكتوبر (الحي الأول)</option>
+                <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
+                <option value="فرع المقطم">فرع المقطم</option>
+                <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
+                <option value="فرع المنوفية">فرع المنوفية</option>
+            </select>
+
+            <div id="dayPickerWrap">
+                <label>📅 اختر التاريخ:</label>
+                <input type="date" id="dateInput" onchange="loadData()">
+            </div>
+
+            <div id="monthPickerWrap" style="display:none;">
+                <label>📆 اختر الشهر:</label>
+                <input type="month" id="monthInput" onchange="loadData()">
+            </div>
+
+            <button class="btn-refresh" onclick="loadData()">🔄 تحديث بيانات المبيعات</button>
+        </div>
+
+        <div class="kpi-main">
+            <div class="title" id="netLabel">صافي مبيعات اليوم</div>
+            <div class="val" id="netTotal">0.00 ج.م</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-box cash">
+                <div class="title">💵 صافي الكاش (الدرج)</div>
+                <div class="val" id="cashTotal">0.00 ج.م</div>
+                <div class="sub" id="cashCount">0 فاتورة</div>
+            </div>
+            <div class="kpi-box insta">
+                <div class="title">📱 صافي انستا باي</div>
+                <div class="val" id="instaTotal">0.00 ج.م</div>
+                <div class="sub" id="instaCount">0 فاتورة</div>
+            </div>
+            <div class="kpi-box">
+                <div class="title">إجمالي الفواتير</div>
+                <div class="val" id="invCount">0</div>
+                <div class="sub" id="retCountSub">0 مرتجع</div>
+            </div>
+            <div class="kpi-box">
+                <div class="title">متوسط قيمة الفاتورة</div>
+                <div class="val" id="avgInv">0.00 ج.م</div>
+                <div class="sub">صافي البيع</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="sec-title">🍯 الأصناف الأكثر مبيعاً</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الصنف</th>
+                        <th>الكمية</th>
+                        <th>الإجمالي (ج.م)</th>
+                    </tr>
+                </thead>
+                <tbody id="topItemsBody">
+                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="sec-title">🧾 سجل الفواتير والمرتجعات</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم</th>
+                        <th>الفرع / الدفع / الوقت</th>
+                        <th>القيمة</th>
+                    </tr>
+                </thead>
+                <tbody id="salesBody">
+                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="kpi-grid">
-        <div class="kpi-box cash">
-            <div class="title">💵 صافي الكاش (الدرج)</div>
-            <div class="val" id="cashTotal">0.00 ج.م</div>
-            <div class="sub" id="cashCount">0 فاتورة</div>
-        </div>
-        <div class="kpi-box insta">
-            <div class="title">📱 صافي انستا باي</div>
-            <div class="val" id="instaTotal">0.00 ج.م</div>
-            <div class="sub" id="instaCount">0 فاتورة</div>
-        </div>
-        <div class="kpi-box">
-            <div class="title">إجمالي الفواتير</div>
-            <div class="val" id="invCount">0</div>
-            <div class="sub" id="retCountSub">0 مرتجع</div>
-        </div>
-        <div class="kpi-box">
-            <div class="title">متوسط قيمة الفاتورة</div>
-            <div class="val" id="avgInv">0.00 ج.م</div>
-            <div class="sub">صافي البيع</div>
-        </div>
-    </div>
+    <!-- ==================== قسم حساب الموردين والتوريدات ==================== -->
+    <div id="suppliersSection" style="display:none;">
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" id="supBtnAll" onclick="setSupMode('all')">📋 الكل</button>
+                <button class="tab-btn" id="supBtnDay" onclick="setSupMode('day')">📅 يوم محدد</button>
+                <button class="tab-btn" id="supBtnMonth" onclick="setSupMode('month')">📆 شهر محدد</button>
+            </div>
 
-    <div class="card">
-        <div class="sec-title">🍯 الأصناف الأكثر مبيعاً</div>
-        <table>
-            <thead>
-                <tr>
-                    <th>الصنف</th>
-                    <th>الكمية</th>
-                    <th>الإجمالي (ج.م)</th>
-                </tr>
-            </thead>
-            <tbody id="topItemsBody">
-                <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-            </tbody>
-        </table>
-    </div>
+            <label>👤 اختر المورد:</label>
+            <select id="supplierSelect" onchange="loadSuppliersData()">
+                <option value="ALL" selected>جميع الموردين</option>
+            </select>
 
-    <div class="card">
-        <div class="sec-title">🧾 سجل الفواتير والمرتجعات</div>
-        <table>
-            <thead>
-                <tr>
-                    <th>رقم</th>
-                    <th>الفرع / الدفع / الوقت</th>
-                    <th>القيمة</th>
-                </tr>
-            </thead>
-            <tbody id="salesBody">
-                <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-            </tbody>
-        </table>
+            <div id="supDayWrap" style="display:none;">
+                <label>📅 تاريخ التوريد:</label>
+                <input type="date" id="supDateInput" onchange="loadSuppliersData()">
+            </div>
+
+            <div id="supMonthWrap" style="display:none;">
+                <label>📆 شهر التوريد:</label>
+                <input type="month" id="supMonthInput" onchange="loadSuppliersData()">
+            </div>
+
+            <button class="btn-refresh" onclick="loadSuppliersData()">🔄 تحديث بيانات الموردين</button>
+        </div>
+
+        <div class="kpi-main sup">
+            <div class="title" id="supNetLabel">إجمالي التوريدات (الكل)</div>
+            <div class="val" id="supNetTotal">0.00 ج.م</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-box cash">
+                <div class="title">💵 توريدات كاش</div>
+                <div class="val" id="supCashTotal">0.00 ج.م</div>
+                <div class="sub" id="supCashCount">0 فاتورة</div>
+            </div>
+            <div class="kpi-box insta">
+                <div class="title">📱 توريدات انستا باي</div>
+                <div class="val" id="supInstaTotal">0.00 ج.م</div>
+                <div class="sub" id="supInstaCount">0 فاتورة</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="sec-title">👤 ملخص حسابات الموردين</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المورد</th>
+                        <th>الفواتير</th>
+                        <th>الإجمالي (ج.م)</th>
+                    </tr>
+                </thead>
+                <tbody id="supAccountsBody">
+                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="sec-title">📦 المواد الخام المورّدة (بالكمية والأسعار)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المادة الخام</th>
+                        <th>الكمية</th>
+                        <th>التكلفة (ج.م)</th>
+                    </tr>
+                </thead>
+                <tbody id="supItemsBody">
+                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="sec-title">🧾 سجل فواتير التوريد</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم</th>
+                        <th>المورد / الدفع / التاريخ</th>
+                        <th>القيمة</th>
+                    </tr>
+                </thead>
+                <tbody id="supInvoicesBody">
+                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 
@@ -190,7 +307,9 @@
     const SUPABASE_URL = "https://epsbpoxskcwupbpevvfy.supabase.co";
     const SUPABASE_KEY = "sb_publishable_sPmgLe_cFVqPJD0kd6wMOA_NRyWnC3o";
 
+    let activeSection = 'sales';
     let currentMode = 'day';
+    let supMode = 'all';
 
     function getLocalToday() {
         const now = new Date();
@@ -203,6 +322,18 @@
     const today = getLocalToday();
     document.getElementById('dateInput').value = today;
     document.getElementById('monthInput').value = today.slice(0, 7);
+    document.getElementById('supDateInput').value = today;
+    document.getElementById('supMonthInput').value = today.slice(0, 7);
+
+    function switchSection(sec) {
+        activeSection = sec;
+        document.getElementById('navSalesBtn').classList.toggle('active', sec === 'sales');
+        document.getElementById('navSuppliersBtn').classList.toggle('active', sec === 'suppliers');
+        document.getElementById('salesSection').style.display = sec === 'sales' ? 'block' : 'none';
+        document.getElementById('suppliersSection').style.display = sec === 'suppliers' ? 'block' : 'none';
+        if (sec === 'sales') loadData();
+        else loadSuppliersData();
+    }
 
     function setMode(mode) {
         currentMode = mode;
@@ -211,6 +342,16 @@
         document.getElementById('dayPickerWrap').style.display = mode === 'day' ? 'block' : 'none';
         document.getElementById('monthPickerWrap').style.display = mode === 'month' ? 'block' : 'none';
         loadData();
+    }
+
+    function setSupMode(mode) {
+        supMode = mode;
+        document.getElementById('supBtnAll').classList.toggle('active', mode === 'all');
+        document.getElementById('supBtnDay').classList.toggle('active', mode === 'day');
+        document.getElementById('supBtnMonth').classList.toggle('active', mode === 'month');
+        document.getElementById('supDayWrap').style.display = mode === 'day' ? 'block' : 'none';
+        document.getElementById('supMonthWrap').style.display = mode === 'month' ? 'block' : 'none';
+        loadSuppliersData();
     }
 
     function formatCairoTime(ts) {
@@ -268,7 +409,6 @@
             const salesBody = document.getElementById('salesBody');
             salesBody.innerHTML = '';
 
-            // مفاتيح ربط الفواتير بأصنافها في جدول cloud_sale_items
             const validSaleKeys = new Set();
             const saleIdsSet = new Set();
 
@@ -288,11 +428,8 @@
                     }
 
                     net += amt;
-                    if (isReturn) {
-                        totalReturnsCount++;
-                    } else if (amt > 0) {
-                        validSalesCount++;
-                    }
+                    if (isReturn) totalReturnsCount++;
+                    else if (amt > 0) validSalesCount++;
 
                     if (isInsta) {
                         instaSum += amt;
@@ -345,7 +482,6 @@
                 ? `${(net / validSalesCount).toFixed(2)} ج.م`
                 : '0.00 ج.م';
 
-            // جلب الأصناف الأكثر مبيعاً بربطها بأرقام فواتير الفترة (local_sale_id)
             const topBody = document.getElementById('topItemsBody');
             const saleIds = Array.from(saleIdsSet);
 
@@ -413,8 +549,172 @@
         }
     }
 
+    async function loadSuppliersData() {
+        const supSel = document.getElementById('supplierSelect');
+        const chosenSup = supSel.value;
+        const dateVal = document.getElementById('supDateInput').value;
+        const monthVal = document.getElementById('supMonthInput').value;
+        const statusEl = document.getElementById('syncStatus');
+
+        if (supMode === 'day') {
+            document.getElementById('supNetLabel').innerText = `إجمالي توريدات يوم (${dateVal})`;
+        } else if (supMode === 'month') {
+            document.getElementById('supNetLabel').innerText = `إجمالي توريدات شهر (${monthVal})`;
+        } else {
+            document.getElementById('supNetLabel').innerText = `إجمالي التوريدات (الكل)`;
+        }
+
+        try {
+            // تحديث قائمة أسماء الموردين تلقائياً
+            const allSupNamesRows = await supaGet(`cloud_supplier_invoices?select=supplier_name&order=supplier_name.asc`);
+            const uniqueSups = [...new Set((allSupNamesRows || []).map(r => (r.supplier_name || '').trim()).filter(Boolean))];
+            supSel.innerHTML = `<option value="ALL">جميع الموردين (${uniqueSups.length})</option>`;
+            uniqueSups.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                if (name === chosenSup) opt.selected = true;
+                supSel.appendChild(opt);
+            });
+
+            let invQuery = `cloud_supplier_invoices?select=*&order=supply_date.desc,id.desc`;
+            let itemQuery = `cloud_supplier_invoice_items?select=*`;
+
+            if (chosenSup !== 'ALL') {
+                invQuery += `&supplier_name=eq.${encodeURIComponent(chosenSup)}`;
+                itemQuery += `&supplier_name=eq.${encodeURIComponent(chosenSup)}`;
+            }
+            if (supMode === 'day') {
+                invQuery += `&supply_date=eq.${dateVal}`;
+                itemQuery += `&supply_date=eq.${dateVal}`;
+            } else if (supMode === 'month') {
+                invQuery += `&supply_date=like.${monthVal}*`;
+                itemQuery += `&supply_date=like.${monthVal}*`;
+            }
+
+            const [invs, items] = await Promise.all([supaGet(invQuery), supaGet(itemQuery)]);
+
+            let totalAll = 0, cashSum = 0, cashCnt = 0, instaSum = 0, instaCnt = 0;
+            const accMap = {};
+
+            const invBody = document.getElementById('supInvoicesBody');
+            invBody.innerHTML = '';
+
+            if (!Array.isArray(invs) || invs.length === 0) {
+                invBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد فواتير توريد في هذه الفترة</td></tr>';
+            } else {
+                invs.forEach(inv => {
+                    const amt = parseFloat(inv.total_amount || 0);
+                    const pm = (inv.payment_method || 'كاش').trim();
+                    const isInsta = pm.includes('انستا') || pm.toLowerCase().includes('insta');
+                    const sName = (inv.supplier_name || 'مورد').trim();
+
+                    totalAll += amt;
+                    if (isInsta) { instaSum += amt; instaCnt++; }
+                    else { cashSum += amt; cashCnt++; }
+
+                    if (!accMap[sName]) accMap[sName] = { cnt: 0, total: 0, cash: 0, insta: 0 };
+                    accMap[sName].cnt += 1;
+                    accMap[sName].total += amt;
+                    if (isInsta) accMap[sName].insta += amt;
+                    else accMap[sName].cash += amt;
+
+                    const payBadge = isInsta
+                        ? `<span class="badge-pay pay-insta">📱 انستا باي</span>`
+                        : `<span class="badge-pay pay-cash">💵 كاش</span>`;
+                    const noteHtml = inv.notes ? `<span class="note-txt">📝 ${inv.notes}</span>` : '';
+
+                    invBody.innerHTML += `
+                        <tr>
+                            <td style="font-weight:700;">#${inv.local_invoice_id || inv.id}</td>
+                            <td>
+                                <div class="badge-branch">${sName}</div><br>
+                                ${payBadge}
+                                <span class="time-txt"> • ${inv.supply_date || ''}</span>
+                                ${noteHtml}
+                            </td>
+                            <td class="amount-sup">${amt.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById('supNetTotal').innerText = `${totalAll.toFixed(2)} ج.م`;
+            document.getElementById('supCashTotal').innerText = `${cashSum.toFixed(2)} ج.م`;
+            document.getElementById('supCashCount').innerText = `${cashCnt} فاتورة`;
+            document.getElementById('supInstaTotal').innerText = `${instaSum.toFixed(2)} ج.م`;
+            document.getElementById('supInstaCount').innerText = `${instaCnt} فاتورة`;
+
+            // ملخص حسابات الموردين
+            const accBody = document.getElementById('supAccountsBody');
+            const sortedAcc = Object.entries(accMap).sort((a, b) => b[1].total - a[1].total);
+            accBody.innerHTML = '';
+            if (sortedAcc.length === 0) {
+                accBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد حسابات موردين</td></tr>';
+            } else {
+                sortedAcc.forEach(([name, info]) => {
+                    accBody.innerHTML += `
+                        <tr>
+                            <td style="font-weight:700;">
+                                ${name}
+                                <span class="note-txt">💵 ${info.cash.toFixed(0)} • 📱 ${info.insta.toFixed(0)}</span>
+                            </td>
+                            <td>${info.cnt}</td>
+                            <td class="amount-sup">${info.total.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // ملخص المواد الخام المورّدة
+            const itemMap = {};
+            if (Array.isArray(items)) {
+                items.forEach(it => {
+                    const key = `${(it.product_name || 'مادة خام').trim()}__${(it.unit || 'كيلو').trim()}`;
+                    if (!itemMap[key]) {
+                        itemMap[key] = {
+                            name: (it.product_name || 'مادة خام').trim(),
+                            unit: (it.unit || 'كيلو').trim(),
+                            qty: 0,
+                            total: 0
+                        };
+                    }
+                    itemMap[key].qty += parseFloat(it.quantity || 0);
+                    itemMap[key].total += parseFloat(it.subtotal || 0);
+                });
+            }
+
+            const sortedItems = Object.values(itemMap).sort((a, b) => b.total - a.total);
+            const itemsBody = document.getElementById('supItemsBody');
+            itemsBody.innerHTML = '';
+            if (sortedItems.length === 0) {
+                itemsBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد مواد خام مورّدة في هذه الفترة</td></tr>';
+            } else {
+                sortedItems.forEach(info => {
+                    const cleanQty = Math.round(info.qty * 100) / 100;
+                    itemsBody.innerHTML += `
+                        <tr>
+                            <td style="font-weight:700;">${info.name}</td>
+                            <td>${cleanQty} <span class="unit-txt">${info.unit}</span></td>
+                            <td class="amount-sup">${info.total.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            statusEl.innerText = `🟢 متصل بالسحابة • آخر تحديث ${nowTime}`;
+        } catch (err) {
+            console.error(err);
+            statusEl.innerText = `🔴 تأكد من إنشاء جداول الموردين في Supabase (${err.message})`;
+        }
+    }
+
     loadData();
-    setInterval(loadData, 20000);
+    setInterval(() => {
+        if (activeSection === 'sales') loadData();
+        else loadSuppliersData();
+    }, 20000);
 </script>
 
 </body>
