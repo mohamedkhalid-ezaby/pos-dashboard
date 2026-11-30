@@ -3,719 +3,1041 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عسل مناحل أحمد بن صبحي - لوحة المتابعة والموردين</title>
+    <title>عسل مناحل أحمد بن صبحي | لوحة المتابعة الشاملة لحظة بلحظة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: #f4f6f9; color: #1e293b; padding-bottom: 30px; }
-        .header {
-            background: linear-gradient(135deg, #b45309, #78350f);
-            color: #fff; text-align: center; padding: 18px 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #f3f4f6; color: #0f172a; min-height: 100vh; padding-bottom: 36px; }
+
+        /* الهيدر العسلي المطابق لتصميم صفحة GitHub الحالية */
+        .hero-header {
+            background: linear-gradient(135deg, #9a3412 0%, #b45309 55%, #92400e 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 22px 16px 26px;
+            box-shadow: 0 4px 16px rgba(120, 53, 15, 0.25);
         }
-        .header h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
-        .header p { font-size: 0.85rem; opacity: 0.92; }
-        .sync-badge {
-            display: inline-block; margin-top: 8px; padding: 3px 12px;
-            border-radius: 20px; font-size: 0.75rem; font-weight: 700;
-            background: rgba(255,255,255,0.18); color: #fef3c7;
+        .hero-header h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 4px; }
+        .hero-header .sub { font-size: 0.95rem; color: #ffedd5; font-weight: 600; margin-bottom: 12px; }
+        .sync-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fff;
+            padding: 5px 16px; border-radius: 999px;
+            font-size: 0.84rem; font-weight: 700;
+            backdrop-filter: blur(4px);
         }
-        .container { max-width: 650px; margin: 14px auto; padding: 0 12px; }
-        .main-nav {
-            display: flex; gap: 8px; background: #0f172a; padding: 6px;
-            border-radius: 12px; margin-bottom: 14px; box-shadow: 0 3px 8px rgba(15,23,42,0.18);
+        .sync-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #4ade80; box-shadow: 0 0 8px #4ade80; display: inline-block;
         }
-        .main-nav-btn {
-            flex: 1; padding: 11px 8px; border: none; border-radius: 9px;
-            font-weight: 800; font-size: 0.92rem; cursor: pointer;
-            background: transparent; color: #cbd5e1; transition: 0.2s;
+        .sync-dot.err { background: #f87171; box-shadow: 0 0 8px #f87171; }
+
+        /* الحاوية الرئيسية */
+        .container { max-width: 980px; margin: 18px auto 0; padding: 0 14px; }
+
+        /* شريط التبويبات الكحلي الداكن — 3 تبويبات متجاورة */
+        .main-tabs {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+            margin-bottom: 16px;
         }
-        .main-nav-btn.active { background: #f59e0b; color: #0f172a; }
+        .main-tab-btn {
+            border: none; background: transparent; color: #e2e8f0;
+            padding: 12px 10px; border-radius: 12px;
+            font-size: 1rem; font-weight: 800; cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .main-tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.08); color: #fde68a; }
+        .main-tab-btn.active {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+        @media (max-width: 600px) {
+            .main-tab-btn { font-size: 0.86rem; padding: 10px 6px; }
+        }
+
+        /* البطاقات البيضاء */
         .card {
-            background: #fff; border-radius: 14px; padding: 16px;
-            margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            margin-bottom: 16px;
+            border: 1px solid #e5e7eb;
         }
-        .tabs { display: flex; gap: 6px; background: #fef3c7; padding: 6px; border-radius: 10px; margin-bottom: 14px; }
-        .tab-btn {
-            flex: 1; padding: 9px 6px; border: none; border-radius: 8px; font-weight: 700;
-            font-size: 0.86rem; cursor: pointer; background: transparent; color: #78350f; transition: 0.2s;
+        .card-title {
+            font-size: 1.05rem; font-weight: 800; color: #0f172a;
+            margin-bottom: 12px; padding-bottom: 8px;
+            border-bottom: 2px solid #fef3c7;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
         }
-        .tab-btn.active { background: #92400e; color: #fff; }
-        label { display: block; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 5px; }
-        select, input[type="date"], input[type="month"] {
-            width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-            font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; background: #fff;
+
+        /* شريط التبديل الفرعي (يوم محدد / شهر بالكامل) */
+        .sub-toggle {
+            background: #fef3c7;
+            border-radius: 12px;
+            padding: 5px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 14px;
         }
+        .sub-toggle-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .sub-btn {
+            border: none; background: transparent; color: #92400e;
+            padding: 9px 10px; border-radius: 9px;
+            font-size: 0.92rem; font-weight: 800; cursor: pointer; transition: 0.18s;
+        }
+        .sub-btn.active {
+            background: #9a3412; color: #ffffff;
+            box-shadow: 0 2px 8px rgba(154, 52, 18, 0.25);
+        }
+
+        /* الحقول والأزرار */
+        label { display: block; font-size: 0.86rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+        select, input[type="date"], input[type="month"], input[type="text"] {
+            width: 100%; padding: 11px 14px;
+            border: 1.5px solid #cbd5e1; border-radius: 11px;
+            font-size: 0.95rem; font-weight: 700; color: #0f172a; background: #fff;
+            margin-bottom: 12px;
+        }
+        select:focus, input:focus { outline: none; border-color: #b45309; box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12); }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 640px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
+
         .btn-refresh {
-            width: 100%; padding: 12px; background: #16a34a; color: #fff; border: none;
-            border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
+            width: 100%; border: none; border-radius: 12px; padding: 12px 16px;
+            background: #16a34a; color: #fff; font-size: 1rem; font-weight: 800;
+            cursor: pointer; transition: 0.15s;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
         }
-        .btn-refresh:active { transform: scale(0.98); }
-        .kpi-main {
-            background: #ecfdf5; border: 1.5px solid #a7f3d0; text-align: center;
-            padding: 18px; border-radius: 14px; margin-bottom: 12px;
+        .btn-refresh:hover { background: #15803d; }
+        .btn-refresh:active { transform: scale(0.99); }
+        .btn-refresh:disabled { opacity: 0.65; cursor: wait; }
+
+        .btn-sm {
+            border: none; border-radius: 8px; padding: 5px 10px; font-size: 0.78rem;
+            font-weight: 700; cursor: pointer;
         }
-        .kpi-main.sup { background: #fffbeb; border-color: #fde68a; }
-        .kpi-main .title { font-size: 0.92rem; color: #065f46; font-weight: 700; }
-        .kpi-main.sup .title { color: #92400e; }
-        .kpi-main .val { font-size: 2rem; font-weight: 800; color: #059669; margin-top: 4px; }
-        .kpi-main.sup .val { color: #b45309; }
-        .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-        .kpi-box {
-            background: #fff; border-radius: 12px; padding: 14px 10px; text-align: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid #e2e8f0;
+        .btn-dark { background: #0f172a; color: #fde68a; }
+        .btn-blue { background: #2563eb; color: #fff; }
+
+        /* بطاقة الإجمالي الرئيسية (Mint Hero KPI مطابقة للصورة) */
+        .net-hero {
+            background: #ecfdf5;
+            border: 1.5px solid #a7f3d0;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 14px;
         }
-        .kpi-box.cash { background: #eff6ff; border-color: #bfdbfe; }
-        .kpi-box.insta { background: #f5f3ff; border-color: #ddd6fe; }
-        .kpi-box .title { font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
-        .kpi-box.cash .title { color: #1e40af; }
-        .kpi-box.insta .title { color: #5b21b6; }
-        .kpi-box .val { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
-        .kpi-box.cash .val { color: #1d4ed8; }
-        .kpi-box.insta .val { color: #6d28d9; }
-        .kpi-box .sub { font-size: 0.75rem; color: #64748b; margin-top: 3px; font-weight: 600; }
-        .sec-title { font-size: 1rem; font-weight: 800; color: #1e293b; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-        th { background: #fef3c7; color: #78350f; padding: 9px 7px; text-align: right; font-weight: 700; }
-        td { padding: 9px 7px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-        .badge-branch {
-            display: inline-block; background: #fef3c7; color: #92400e;
-            padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px;
+        .net-hero.crm-hero { background: #eff6ff; border-color: #bfdbfe; }
+        .net-hero.sup-hero { background: #fffbeb; border-color: #fde68a; }
+        .net-hero .nh-label { font-size: 0.96rem; font-weight: 800; color: #065f46; margin-bottom: 4px; }
+        .net-hero.crm-hero .nh-label { color: #1e40af; }
+        .net-hero.sup-hero .nh-label { color: #92400e; }
+        .net-hero .nh-val { font-size: 2rem; font-weight: 800; color: #047857; }
+        .net-hero.crm-hero .nh-val { color: #1d4ed8; }
+        .net-hero.sup-hero .nh-val { color: #b45309; }
+        .net-hero .nh-sub { font-size: 0.84rem; color: #475569; font-weight: 700; margin-top: 4px; }
+
+        /* شبكة البطاقات الفرعية */
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px; margin-bottom: 16px;
         }
-        .badge-pay {
-            display: inline-block; padding: 2px 8px; border-radius: 6px;
-            font-size: 0.75rem; font-weight: 700; margin-top: 2px;
+        .kpi-item {
+            background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px;
+            padding: 12px 10px; text-align: center;
         }
-        .pay-cash { background: #dbeafe; color: #1e40af; }
-        .pay-insta { background: #ede9fe; color: #5b21b6; }
-        .badge-ret {
-            display: inline-block; background: #fee2e2; color: #b91c1c;
-            padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; margin-right: 4px;
+        .kpi-item .k-lbl { font-size: 0.78rem; font-weight: 700; color: #64748b; }
+        .kpi-item .k-val { font-size: 1.2rem; font-weight: 800; color: #0f172a; margin-top: 3px; }
+        .kpi-item.green { background: #f0fdf4; border-color: #bbf7d0; }
+        .kpi-item.green .k-val { color: #15803d; }
+        .kpi-item.blue { background: #eff6ff; border-color: #bfdbfe; }
+        .kpi-item.blue .k-val { color: #1d4ed8; }
+        .kpi-item.amber { background: #fffbeb; border-color: #fde68a; }
+        .kpi-item.amber .k-val { color: #b45309; }
+        .kpi-item.red { background: #fef2f2; border-color: #fecaca; }
+        .kpi-item.red .k-val { color: #b91c1c; }
+        .kpi-item.purple { background: #f5f3ff; border-color: #ddd6fe; }
+        .kpi-item.purple .k-val { color: #6d28d9; }
+
+        /* الجداول */
+        .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; }
+        th {
+            background: #0f172a; color: #fde68a; padding: 10px 8px;
+            text-align: right; font-weight: 700; white-space: nowrap;
         }
-        .note-txt { display: block; font-size: 0.73rem; color: #64748b; margin-top: 3px; }
-        .unit-txt { font-size: 0.75rem; color: #64748b; font-weight: 600; }
-        .amount-pos { color: #059669; font-weight: 800; white-space: nowrap; }
-        .amount-neg { color: #dc2626; font-weight: 800; white-space: nowrap; }
-        .amount-sup { color: #b45309; font-weight: 800; white-space: nowrap; }
-        .time-txt { font-size: 0.75rem; color: #64748b; }
+        td { padding: 9px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: middle; }
+        tbody tr:nth-child(even) { background: #f8fafc; }
+        tbody tr:hover td { background: #fef3c7; }
+
+        /* شارات الحالة */
+        .badge {
+            display: inline-block; padding: 3px 9px; border-radius: 999px;
+            font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+        }
+        .b-new { background: #dbeafe; color: #1e40af; }
+        .b-conf { background: #e0e7ff; color: #3730a3; }
+        .b-prep { background: #fef3c7; color: #92400e; }
+        .b-ship { background: #ffedd5; color: #9a3412; }
+        .b-done { background: #dcfce7; color: #166534; }
+        .b-bad { background: #fee2e2; color: #991b1b; }
+
+        /* المودال */
+        .modal-bg {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+            display: none; align-items: center; justify-content: center;
+            z-index: 999; padding: 14px;
+        }
+        .modal-box {
+            background: #fff; width: 100%; max-width: 620px; max-height: 88vh;
+            overflow-y: auto; border-radius: 16px; padding: 18px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+        }
+        .modal-hdr {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid #fef3c7; padding-bottom: 10px; margin-bottom: 12px;
+        }
+        .empty-row { text-align: center; color: #94a3b8; padding: 18px !important; font-weight: 700; }
+        .hidden { display: none !important; }
+        .footer-brand { text-align: center; margin-top: 20px; color: #64748b; font-size: 0.82rem; font-weight: 800; }
     </style>
 </head>
 <body>
 
-<div class="header">
+<header class="hero-header">
     <h1>🍯 عسل مناحل أحمد بن صبحي</h1>
-    <p>لوحة متابعة مبيعات الفروع وحساب الموردين لحظة بلحظة</p>
-    <div class="sync-badge" id="syncStatus">⏳ جاري الاتصال بالسحابة...</div>
-</div>
-
-<div class="container">
-    <!-- التبديل الرئيسي بين مبيعات الفروع وحساب الموردين -->
-    <div class="main-nav">
-        <button class="main-nav-btn active" id="navSalesBtn" onclick="switchSection('sales')">📊 مبيعات الفروع</button>
-        <button class="main-nav-btn" id="navSuppliersBtn" onclick="switchSection('suppliers')">🚚 حساب الموردين</button>
+    <div class="sub">لوحة متابعة مبيعات الفروع والكول سنتر وحساب الموردين لحظة بلحظة</div>
+    <div class="sync-pill">
+        <span id="syncDot" class="sync-dot"></span>
+        <span id="syncText">متصل بالسحابة • جاري التحديث...</span>
     </div>
+</header>
 
-    <!-- ==================== قسم مبيعات الفروع ==================== -->
-    <div id="salesSection">
+<main class="container">
+    <!-- ==================== 3 تبويبات رئيسية متجاورة ==================== -->
+    <nav class="main-tabs">
+        <button id="mTabSales" class="main-tab-btn active" onclick="switchMainTab('sales')">📊 مبيعات الفروع</button>
+        <button id="mTabCrm" class="main-tab-btn" onclick="switchMainTab('crm')">📞 الكول سنتر (CRM)</button>
+        <button id="mTabSuppliers" class="main-tab-btn" onclick="switchMainTab('suppliers')">🚚 حساب الموردين</button>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- 1. قسم مبيعات الفروع -->
+    <!-- ================================================================== -->
+    <section id="secSales">
         <div class="card">
-            <div class="tabs">
-                <button class="tab-btn active" id="btnDay" onclick="setMode('day')">📅 تقرير يوم محدد</button>
-                <button class="tab-btn" id="btnMonth" onclick="setMode('month')">📆 تقرير الشهر بالكامل</button>
+            <div class="sub-toggle">
+                <button id="salesModeDay" class="sub-btn active" onclick="setSalesMode('day')">📅 تقرير يوم محدد</button>
+                <button id="salesModeMonth" class="sub-btn" onclick="setSalesMode('month')">🗓️ تقرير الشهر بالكامل</button>
             </div>
 
             <label>🏢 اختر الفرع:</label>
-            <select id="branchSelect" onchange="loadData()">
-                <option value="ALL" selected>جميع الفروع (الإجمالي العام)</option>
+            <select id="salesBranch" onchange="loadBranchSales()">
+                <option value="ALL">جميع الفروع (الإجمالي العام)</option>
+                <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
                 <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
                 <option value="فرع 6 أكتوبر (الحي الأول)">فرع 6 أكتوبر (الحي الأول)</option>
-                <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
                 <option value="فرع المقطم">فرع المقطم</option>
                 <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
                 <option value="فرع المنوفية">فرع المنوفية</option>
+                <option value="المصنع الرئيسي">المصنع الرئيسي</option>
             </select>
 
-            <div id="dayPickerWrap">
+            <div id="salesDayWrap">
                 <label>📅 اختر التاريخ:</label>
-                <input type="date" id="dateInput" onchange="loadData()">
+                <input type="date" id="salesDate" onchange="loadBranchSales()">
+            </div>
+            <div id="salesMonthWrap" class="hidden">
+                <label>🗓️ اختر الشهر:</label>
+                <input type="month" id="salesMonth" onchange="loadBranchSales()">
             </div>
 
-            <div id="monthPickerWrap" style="display:none;">
-                <label>📆 اختر الشهر:</label>
-                <input type="month" id="monthInput" onchange="loadData()">
-            </div>
-
-            <button class="btn-refresh" onclick="loadData()">🔄 تحديث بيانات المبيعات</button>
+            <button class="btn-refresh" id="btnRefreshSales" onclick="loadBranchSales()">🔄 تحديث بيانات المبيعات</button>
         </div>
 
-        <div class="kpi-main">
-            <div class="title" id="netLabel">صافي مبيعات اليوم</div>
-            <div class="val" id="netTotal">0.00 ج.م</div>
-        </div>
-
-        <div class="kpi-grid">
-            <div class="kpi-box cash">
-                <div class="title">💵 صافي الكاش (الدرج)</div>
-                <div class="val" id="cashTotal">0.00 ج.م</div>
-                <div class="sub" id="cashCount">0 فاتورة</div>
-            </div>
-            <div class="kpi-box insta">
-                <div class="title">📱 صافي انستا باي</div>
-                <div class="val" id="instaTotal">0.00 ج.م</div>
-                <div class="sub" id="instaCount">0 فاتورة</div>
-            </div>
-            <div class="kpi-box">
-                <div class="title">إجمالي الفواتير</div>
-                <div class="val" id="invCount">0</div>
-                <div class="sub" id="retCountSub">0 مرتجع</div>
-            </div>
-            <div class="kpi-box">
-                <div class="title">متوسط قيمة الفاتورة</div>
-                <div class="val" id="avgInv">0.00 ج.م</div>
-                <div class="sub">صافي البيع</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="sec-title">🍯 الأصناف الأكثر مبيعاً</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>الصنف</th>
-                        <th>الكمية</th>
-                        <th>الإجمالي (ج.م)</th>
-                    </tr>
-                </thead>
-                <tbody id="topItemsBody">
-                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="card">
-            <div class="sec-title">🧾 سجل الفواتير والمرتجعات</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>رقم</th>
-                        <th>الفرع / الدفع / الوقت</th>
-                        <th>القيمة</th>
-                    </tr>
-                </thead>
-                <tbody id="salesBody">
-                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- ==================== قسم حساب الموردين والتوريدات ==================== -->
-    <div id="suppliersSection" style="display:none;">
-        <div class="card">
-            <div class="tabs">
-                <button class="tab-btn active" id="supBtnAll" onclick="setSupMode('all')">📋 الكل</button>
-                <button class="tab-btn" id="supBtnDay" onclick="setSupMode('day')">📅 يوم محدد</button>
-                <button class="tab-btn" id="supBtnMonth" onclick="setSupMode('month')">📆 شهر محدد</button>
-            </div>
-
-            <label>👤 اختر المورد:</label>
-            <select id="supplierSelect" onchange="loadSuppliersData()">
-                <option value="ALL" selected>جميع الموردين</option>
-            </select>
-
-            <div id="supDayWrap" style="display:none;">
-                <label>📅 تاريخ التوريد:</label>
-                <input type="date" id="supDateInput" onchange="loadSuppliersData()">
-            </div>
-
-            <div id="supMonthWrap" style="display:none;">
-                <label>📆 شهر التوريد:</label>
-                <input type="month" id="supMonthInput" onchange="loadSuppliersData()">
-            </div>
-
-            <button class="btn-refresh" onclick="loadSuppliersData()">🔄 تحديث بيانات الموردين</button>
-        </div>
-
-        <div class="kpi-main sup">
-            <div class="title" id="supNetLabel">إجمالي التوريدات (الكل)</div>
-            <div class="val" id="supNetTotal">0.00 ج.م</div>
+        <div class="net-hero">
+            <div class="nh-label" id="salesHeroTitle">صافي مبيعات اليوم</div>
+            <div class="nh-val" id="salesHeroVal">0.00 ج.م</div>
+            <div class="nh-sub" id="salesHeroSub">عدد الفواتير: 0</div>
         </div>
 
         <div class="kpi-grid">
-            <div class="kpi-box cash">
-                <div class="title">💵 توريدات كاش</div>
-                <div class="val" id="supCashTotal">0.00 ج.م</div>
-                <div class="sub" id="supCashCount">0 فاتورة</div>
+            <div class="kpi-item green"><div class="k-lbl">💵 إجمالي الكاش</div><div class="k-val" id="salesCash">0.00 ج.م</div></div>
+            <div class="kpi-item blue"><div class="k-lbl">📱 إجمالي انستا باي</div><div class="k-val" id="salesInsta">0.00 ج.م</div></div>
+            <div class="kpi-item amber"><div class="k-lbl">🧾 عدد الفواتير</div><div class="k-val" id="salesCount">0</div></div>
+            <div class="kpi-item red"><div class="k-lbl">💸 مصروفات معتمدة</div><div class="k-val" id="salesExpenses">0.00 ج.م</div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>🏢 تفصيل المبيعات حسب الفرع</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>الفرع</th><th>الفواتير</th><th>كاش</th><th>انستا باي</th><th>الإجمالي</th></tr></thead>
+                    <tbody id="salesByBranchBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
             </div>
-            <div class="kpi-box insta">
-                <div class="title">📱 توريدات انستا باي</div>
-                <div class="val" id="supInstaTotal">0.00 ج.م</div>
-                <div class="sub" id="supInstaCount">0 فاتورة</div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>🍯 أكثر الأصناف مبيعاً بالفروع</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>الصنف</th><th>الوحدة</th><th>الكمية</th><th>الإجمالي (ج.م)</th></tr></thead>
+                    <tbody id="salesItemsBody"><tr><td colspan="4" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 2. قسم الكول سنتر (CRM) — جديد ومتكامل -->
+    <!-- ================================================================== -->
+    <section id="secCrm" class="hidden">
+        <div class="card">
+            <div class="sub-toggle">
+                <button id="crmModeDay" class="sub-btn active" onclick="setCrmMode('day')">📅 أوردرات يوم محدد</button>
+                <button id="crmModeMonth" class="sub-btn" onclick="setCrmMode('month')">🗓️ أوردرات الشهر بالكامل</button>
+            </div>
+
+            <div class="form-grid-3">
+                <div>
+                    <label>🏭 جهة التجهيز / الصرف:</label>
+                    <select id="crmBranchFilter" onchange="loadCrmData()">
+                        <option value="ALL">الكل (المصنع والفروع)</option>
+                        <option value="المصنع الرئيسي">المصنع الرئيسي</option>
+                        <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
+                        <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
+                        <option value="فرع 6 أكتوبر (الحي الأول)">فرع 6 أكتوبر (الحي الأول)</option>
+                        <option value="فرع المقطم">فرع المقطم</option>
+                        <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
+                        <option value="فرع المنوفية">فرع المنوفية</option>
+                    </select>
+                </div>
+                <div>
+                    <label>📌 حالة الأوردر:</label>
+                    <select id="crmStatusFilter" onchange="renderCrmViews()">
+                        <option value="ALL">جميع الحالات</option>
+                        <option value="جديد">جديد</option>
+                        <option value="تم التأكيد">تم التأكيد</option>
+                        <option value="قيد التجهيز">قيد التجهيز</option>
+                        <option value="خرج للشحن">خرج للشحن</option>
+                        <option value="تم التسليم">تم التسليم</option>
+                        <option value="ملغي">ملغي</option>
+                        <option value="مرتجع">مرتجع</option>
+                    </select>
+                </div>
+                <div>
+                    <label>👤 موظف الكول سنتر (Agent):</label>
+                    <select id="crmAgentFilter" onchange="renderCrmViews()">
+                        <option value="ALL">جميع الموظفين</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="crmDayWrap">
+                <label>📅 اختر التاريخ:</label>
+                <input type="date" id="crmDate" onchange="loadCrmData()">
+            </div>
+            <div id="crmMonthWrap" class="hidden">
+                <label>🗓️ اختر الشهر:</label>
+                <input type="month" id="crmMonth" onchange="loadCrmData()">
+            </div>
+
+            <button class="btn-refresh" id="btnRefreshCrm" onclick="loadCrmData()">🔄 تحديث بيانات الكول سنتر</button>
+        </div>
+
+        <div class="net-hero crm-hero">
+            <div class="nh-label" id="crmHeroTitle">صافي مبيعات الكول سنتر (بدون ملغي/مرتجع)</div>
+            <div class="nh-val" id="crmHeroVal">0.00 ج.م</div>
+            <div class="nh-sub" id="crmHeroSub">إجمالي الأوردرات: 0 • العملاء المسجلين: 0</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-item blue"><div class="k-lbl">📦 إجمالي الأوردرات</div><div class="k-val" id="crmTotalCnt">0</div></div>
+            <div class="kpi-item green"><div class="k-lbl">✅ تم التسليم</div><div class="k-val" id="crmDelivCnt">0</div></div>
+            <div class="kpi-item amber"><div class="k-lbl">⏳ قيد التنفيذ/الشحن</div><div class="k-val" id="crmActiveCnt">0</div></div>
+            <div class="kpi-item red"><div class="k-lbl">⛔ ملغي / مرتجع</div><div class="k-val" id="crmCancelCnt">0</div></div>
+            <div class="kpi-item purple"><div class="k-lbl">👥 إجمالي العملاء</div><div class="k-val" id="crmCustCnt">0</div></div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="card">
+                <div class="card-title"><span>🏆 أداء موظفي الكول سنتر (Agents)</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الموظف</th><th>أوردرات</th><th>تسليم</th><th>ملغي</th><th>الصافي</th></tr></thead>
+                        <tbody id="crmAgentsBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>📌 توزيع حالات الأوردرات</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الحالة</th><th>العدد</th><th>القيمة (ج.م)</th></tr></thead>
+                        <tbody id="crmStatusBody"><tr><td colspan="3" class="empty-row">جاري التحميل...</td></tr></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
         <div class="card">
-            <div class="sec-title">👤 ملخص حسابات الموردين</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>المورد</th>
-                        <th>الفواتير</th>
-                        <th>الإجمالي (ج.م)</th>
-                    </tr>
-                </thead>
-                <tbody id="supAccountsBody">
-                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
+            <div class="card-title">
+                <span>📋 قائمة أوردرات الكول سنتر</span>
+                <input type="text" id="crmQuickSearch" placeholder="🔍 بحث بالعميل أو التليفون..." style="width:220px;margin:0;padding:6px 10px;font-size:0.84rem;" oninput="renderCrmViews()">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم</th>
+                            <th>التاريخ</th>
+                            <th>العميل والتليفون</th>
+                            <th>المنطقة / الجهة</th>
+                            <th>الموظف</th>
+                            <th>الحالة</th>
+                            <th>الإجمالي</th>
+                            <th>تفاصيل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crmOrdersBody"><tr><td colspan="8" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- 3. قسم حساب الموردين -->
+    <!-- ================================================================== -->
+    <section id="secSuppliers" class="hidden">
+        <div class="card">
+            <div class="sub-toggle sub-toggle-3">
+                <button id="supModeDay" class="sub-btn" onclick="setSupMode('day')">📅 يوم محدد</button>
+                <button id="supModeMonth" class="sub-btn active" onclick="setSupMode('month')">🗓️ شهر محدد</button>
+                <button id="supModeAll" class="sub-btn" onclick="setSupMode('all')">📚 الكل</button>
+            </div>
+
+            <div class="form-grid-2">
+                <div>
+                    <label>🚚 اختر المورد:</label>
+                    <select id="supNameFilter" onchange="renderSuppliersViews()">
+                        <option value="ALL">جميع الموردين</option>
+                    </select>
+                </div>
+                <div>
+                    <div id="supDayWrap" class="hidden">
+                        <label>📅 اختر التاريخ:</label>
+                        <input type="date" id="supDate" onchange="loadSuppliersData()">
+                    </div>
+                    <div id="supMonthWrap">
+                        <label>🗓️ اختر الشهر:</label>
+                        <input type="month" id="supMonth" onchange="loadSuppliersData()">
+                    </div>
+                    <div id="supAllWrap" class="hidden">
+                        <label>النطاق:</label>
+                        <input type="text" value="عرض جميع فواتير التوريد المسجلة" readonly style="background:#f8fafc;color:#475569;">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-refresh" id="btnRefreshSup" onclick="loadSuppliersData()">🔄 تحديث حسابات الموردين</button>
+        </div>
+
+        <div class="net-hero sup-hero">
+            <div class="nh-label" id="supHeroTitle">إجمالي التوريدات والمشتريات</div>
+            <div class="nh-val" id="supHeroVal">0.00 ج.م</div>
+            <div class="nh-sub" id="supHeroSub">عدد فواتير التوريد: 0</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-item green"><div class="k-lbl">💵 مدفوع كاش</div><div class="k-val" id="supCash">0.00 ج.م</div></div>
+            <div class="kpi-item blue"><div class="k-lbl">📱 انستا باي / تحويل</div><div class="k-val" id="supTransfer">0.00 ج.م</div></div>
+            <div class="kpi-item amber"><div class="k-lbl">🧾 عدد الفواتير</div><div class="k-val" id="supCount">0</div></div>
         </div>
 
         <div class="card">
-            <div class="sec-title">📦 المواد الخام المورّدة (بالكمية والأسعار)</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>المادة الخام</th>
-                        <th>الكمية</th>
-                        <th>التكلفة (ج.م)</th>
-                    </tr>
-                </thead>
-                <tbody id="supItemsBody">
-                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
+            <div class="card-title"><span>📊 إجماليات كل مورد</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>اسم المورد</th><th>عدد الفواتير</th><th>كاش</th><th>انستا باي/تحويل</th><th>الإجمالي (ج.م)</th></tr></thead>
+                    <tbody id="supSummaryBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
+            </div>
         </div>
 
         <div class="card">
-            <div class="sec-title">🧾 سجل فواتير التوريد</div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>رقم</th>
-                        <th>المورد / الدفع / التاريخ</th>
-                        <th>القيمة</th>
-                    </tr>
-                </thead>
-                <tbody id="supInvoicesBody">
-                    <tr><td colspan="3" style="text-align:center;color:#94a3b8;">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
+            <div class="card-title"><span>🧾 سجل فواتير التوريد</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>رقم</th><th>التاريخ</th><th>المورد</th><th>الدفع</th><th>الإجمالي</th><th>ملاحظات</th><th>تفاصيل</th></tr></thead>
+                    <tbody id="supInvoicesBody"><tr><td colspan="7" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
+            </div>
         </div>
+    </section>
+
+    <div class="footer-brand">Powered by MK Solutions</div>
+</main>
+
+<!-- ==================== نافذة عرض التفاصيل ==================== -->
+<div id="detailModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+        <div class="modal-hdr">
+            <h3 id="modalTitle" style="font-size:1.05rem;">تفاصيل</h3>
+            <button class="btn-sm btn-dark" onclick="closeModal()">✖ إغلاق</button>
+        </div>
+        <div id="modalBody"></div>
     </div>
 </div>
 
 <script>
-    const SUPABASE_URL = "https://epsbpoxskcwupbpevvfy.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_sPmgLe_cFVqPJD0kd6wMOA_NRyWnC3o";
+const SUPABASE_URL = "https://epsbpoxskcwupbpevvfy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sPmgLe_cFVqPJD0kd6wMOA_NRyWnC3o";
 
-    let activeSection = 'sales';
-    let currentMode = 'day';
-    let supMode = 'all';
+let activeMainTab = "sales";
+let salesMode = "day";
+let crmMode = "day";
+let supMode = "month";
 
-    function getLocalToday() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+let crmOrdersCache = [];
+let crmCustomersTotal = 0;
+let supInvoicesCache = [];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const fmt = n => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function getLocalToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getMonthBounds(ym) {
+    const [y, m] = ym.split("-").map(Number);
+    const lastDay = new Date(y, m, 0).getDate();
+    return {
+        start: `${y}-${String(m).padStart(2, "0")}-01`,
+        end: `${y}-${String(m).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`
+    };
+}
+
+function setSyncStatus(ok, extra = "") {
+    const dot = $("syncDot");
+    const txt = $("syncText");
+    const tStr = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    if (ok) {
+        dot.className = "sync-dot";
+        txt.textContent = `متصل بالسحابة • آخر تحديث ${tStr}` + (extra ? ` (${extra})` : "");
+    } else {
+        dot.className = "sync-dot err";
+        txt.textContent = `⚠️ تعذر الاتصال بالسحابة • ${extra || tStr}`;
     }
+}
 
-    const today = getLocalToday();
-    document.getElementById('dateInput').value = today;
-    document.getElementById('monthInput').value = today.slice(0, 7);
-    document.getElementById('supDateInput').value = today;
-    document.getElementById('supMonthInput').value = today.slice(0, 7);
+async function supaGet(path) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Accept": "application/json"
+        }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+}
 
-    function switchSection(sec) {
-        activeSection = sec;
-        document.getElementById('navSalesBtn').classList.toggle('active', sec === 'sales');
-        document.getElementById('navSuppliersBtn').classList.toggle('active', sec === 'suppliers');
-        document.getElementById('salesSection').style.display = sec === 'sales' ? 'block' : 'none';
-        document.getElementById('suppliersSection').style.display = sec === 'suppliers' ? 'block' : 'none';
-        if (sec === 'sales') loadData();
-        else loadSuppliersData();
-    }
+function switchMainTab(tab) {
+    activeMainTab = tab;
+    const map = { sales: ["secSales", "mTabSales"], crm: ["secCrm", "mTabCrm"], suppliers: ["secSuppliers", "mTabSuppliers"] };
+    Object.entries(map).forEach(([k, [sec, btn]]) => {
+        $(sec).classList.toggle("hidden", k !== tab);
+        $(btn).classList.toggle("active", k === tab);
+    });
+    if (tab === "sales") loadBranchSales();
+    else if (tab === "crm") loadCrmData();
+    else if (tab === "suppliers") loadSuppliersData();
+}
 
-    function setMode(mode) {
-        currentMode = mode;
-        document.getElementById('btnDay').classList.toggle('active', mode === 'day');
-        document.getElementById('btnMonth').classList.toggle('active', mode === 'month');
-        document.getElementById('dayPickerWrap').style.display = mode === 'day' ? 'block' : 'none';
-        document.getElementById('monthPickerWrap').style.display = mode === 'month' ? 'block' : 'none';
-        loadData();
-    }
+function closeModal() { $("detailModal").style.display = "none"; }
 
-    function setSupMode(mode) {
-        supMode = mode;
-        document.getElementById('supBtnAll').classList.toggle('active', mode === 'all');
-        document.getElementById('supBtnDay').classList.toggle('active', mode === 'day');
-        document.getElementById('supBtnMonth').classList.toggle('active', mode === 'month');
-        document.getElementById('supDayWrap').style.display = mode === 'day' ? 'block' : 'none';
-        document.getElementById('supMonthWrap').style.display = mode === 'month' ? 'block' : 'none';
-        loadSuppliersData();
-    }
+// =========================================================================
+// 1. مبيعات الفروع
+// =========================================================================
+function setSalesMode(mode) {
+    salesMode = mode;
+    $("salesModeDay").classList.toggle("active", mode === "day");
+    $("salesModeMonth").classList.toggle("active", mode === "month");
+    $("salesDayWrap").classList.toggle("hidden", mode !== "day");
+    $("salesMonthWrap").classList.toggle("hidden", mode !== "month");
+    loadBranchSales();
+}
 
-    function formatCairoTime(ts) {
-        if (!ts) return '';
-        try {
-            const dt = new Date(ts);
-            if (!isNaN(dt.getTime())) {
-                return dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-            }
-        } catch (e) {}
-        return ts.slice(11, 16);
-    }
+async function loadBranchSales() {
+    const btn = $("btnRefreshSales");
+    btn.disabled = true;
+    try {
+        const branch = $("salesBranch").value;
+        let qSales = "select=*&order=id.desc&limit=4000";
+        let qExp = "select=amount,branch_name,status&status=eq.approved&limit=2000";
+        let titleScope = "";
 
-    async function supaGet(path) {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Authorization": `Bearer ${SUPABASE_KEY}`,
-                "Content-Type": "application/json"
-            }
+        if (salesMode === "day") {
+            const d = $("salesDate").value || getLocalToday();
+            qSales += `&sale_date=eq.${d}`;
+            qExp += `&expense_date=eq.${d}`;
+            titleScope = `صافي مبيعات يوم (${d})`;
+        } else {
+            const ym = $("salesMonth").value || getLocalToday().slice(0, 7);
+            const { start, end } = getMonthBounds(ym);
+            qSales += `&sale_date=gte.${start}&sale_date=lte.${end}`;
+            qExp += `&expense_date=gte.${start}&expense_date=lte.${end}`;
+            titleScope = `صافي مبيعات شهر (${ym})`;
+        }
+        if (branch !== "ALL") {
+            const enc = encodeURIComponent(branch);
+            qSales += `&branch_name=eq.${enc}`;
+            qExp += `&branch_name=eq.${enc}`;
+            titleScope += ` — ${branch}`;
+        }
+
+        const [sales, expenses] = await Promise.all([
+            supaGet(`cloud_sales?${qSales}`),
+            supaGet(`cloud_branch_expenses?${qExp}`).catch(() => [])
+        ]);
+
+        let total = 0, cash = 0, insta = 0;
+        const byBranch = {};
+        const saleIdSet = new Set();
+
+        (sales || []).forEach(s => {
+            const amt = parseFloat(s.total_amount || 0);
+            const pm = (s.payment_method || "كاش").trim();
+            const b = s.branch_name || "غير محدد";
+            total += amt;
+            if (pm === "انستا باي" || pm.includes("انستا")) insta += amt;
+            else cash += amt;
+
+            if (!byBranch[b]) byBranch[b] = { cnt: 0, cash: 0, insta: 0, total: 0 };
+            byBranch[b].cnt += 1;
+            byBranch[b].total += amt;
+            if (pm === "انستا باي" || pm.includes("انستا")) byBranch[b].insta += amt;
+            else byBranch[b].cash += amt;
+
+            if (s.local_sale_id != null) saleIdSet.add(s.local_sale_id);
         });
-        if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
+
+        const expTot = (expenses || []).reduce((acc, e) => acc + parseFloat(e.amount || 0), 0);
+
+        $("salesHeroTitle").textContent = titleScope;
+        $("salesHeroVal").textContent = `${fmt(total)} ج.م`;
+        $("salesHeroSub").textContent = `عدد الفواتير: ${(sales || []).length}` + (expTot > 0 ? ` • صافي بعد المصروفات: ${fmt(total - expTot)} ج.م` : "");
+        $("salesCash").textContent = `${fmt(cash)} ج.م`;
+        $("salesInsta").textContent = `${fmt(insta)} ج.م`;
+        $("salesCount").textContent = String((sales || []).length);
+        $("salesExpenses").textContent = `${fmt(expTot)} ج.م`;
+
+        const bRows = Object.entries(byBranch).sort((a, b) => b[1].total - a[1].total);
+        $("salesByBranchBody").innerHTML = bRows.length
+            ? bRows.map(([bn, d]) => `<tr>
+                <td><b>${esc(bn)}</b></td>
+                <td>${d.cnt}</td>
+                <td style="color:#15803d;font-weight:700">${fmt(d.cash)}</td>
+                <td style="color:#1d4ed8;font-weight:700">${fmt(d.insta)}</td>
+                <td style="font-weight:800;color:#0f172a">${fmt(d.total)} ج.م</td>
+            </tr>`).join("")
+            : `<tr><td colspan="5" class="empty-row">لا توجد مبيعات مسجلة في هذه الفترة</td></tr>`;
+
+        // جلب أصناف الفواتير المطابقة
+        let itemsGrouped = {};
+        if (sales && sales.length > 0) {
+            const saleKeys = new Set(sales.map(s => `${s.branch_name}::${s.local_sale_id}`));
+            const idsArr = Array.from(saleIdSet).slice(0, 400);
+            if (idsArr.length > 0) {
+                let qi = `cloud_sale_items?select=branch_name,local_sale_id,product_name,unit,quantity,subtotal&local_sale_id=in.(${idsArr.join(",")})&limit=5000`;
+                if (branch !== "ALL") qi += `&branch_name=eq.${encodeURIComponent(branch)}`;
+                const rawItems = await supaGet(qi).catch(() => []);
+                (rawItems || []).forEach(it => {
+                    if (!saleKeys.has(`${it.branch_name}::${it.local_sale_id}`)) return;
+                    const k = `${it.product_name}||${it.unit || ""}`;
+                    if (!itemsGrouped[k]) itemsGrouped[k] = { name: it.product_name, unit: it.unit || "", qty: 0, val: 0 };
+                    itemsGrouped[k].qty += parseFloat(it.quantity || 0);
+                    itemsGrouped[k].val += parseFloat(it.subtotal || 0);
+                });
+            }
         }
-        return await res.json();
+        const iRows = Object.values(itemsGrouped).sort((a, b) => b.val - a.val);
+        $("salesItemsBody").innerHTML = iRows.length
+            ? iRows.map(it => `<tr>
+                <td><b>${esc(it.name)}</b></td>
+                <td>${esc(it.unit)}</td>
+                <td><b>${Number(it.qty.toFixed(2))}</b></td>
+                <td style="font-weight:800;color:#047857">${fmt(it.val)} ج.م</td>
+            </tr>`).join("")
+            : `<tr><td colspan="4" class="empty-row">لا توجد أصناف مباعة في هذه الفترة</td></tr>`;
+
+        setSyncStatus(true);
+    } catch (e) {
+        console.error(e);
+        setSyncStatus(false, e.message);
+    } finally {
+        btn.disabled = false;
     }
+}
 
-    async function loadData() {
-        const branch = document.getElementById('branchSelect').value;
-        const dateVal = document.getElementById('dateInput').value;
-        const monthVal = document.getElementById('monthInput').value;
-        const statusEl = document.getElementById('syncStatus');
+// =========================================================================
+// 2. الكول سنتر (CRM)
+// =========================================================================
+function setCrmMode(mode) {
+    crmMode = mode;
+    $("crmModeDay").classList.toggle("active", mode === "day");
+    $("crmModeMonth").classList.toggle("active", mode === "month");
+    $("crmDayWrap").classList.toggle("hidden", mode !== "day");
+    $("crmMonthWrap").classList.toggle("hidden", mode !== "month");
+    loadCrmData();
+}
 
-        document.getElementById('netLabel').innerText = currentMode === 'day'
-            ? `صافي مبيعات يوم (${dateVal})`
-            : `صافي مبيعات شهر (${monthVal})`;
+function crmBadgeClass(st) {
+    const m = {
+        "جديد": "b-new", "تم التأكيد": "b-conf", "قيد التجهيز": "b-prep",
+        "خرج للشحن": "b-ship", "تم التسليم": "b-done", "ملغي": "b-bad", "مرتجع": "b-bad"
+    };
+    return m[st] || "b-new";
+}
 
-        let query = `cloud_sales?select=*&order=id.desc`;
-        if (branch !== 'ALL') {
-            query += `&branch_name=eq.${encodeURIComponent(branch)}`;
-        }
-        if (currentMode === 'day') {
-            query += `&sale_date=eq.${dateVal}`;
+async function loadCrmData() {
+    const btn = $("btnRefreshCrm");
+    btn.disabled = true;
+    try {
+        const branch = $("crmBranchFilter").value;
+        let q = "select=*&order=id.desc&limit=2000";
+        if (crmMode === "day") {
+            const d = $("crmDate").value || getLocalToday();
+            q += `&order_date=eq.${d}`;
+            $("crmHeroTitle").textContent = `صافي مبيعات الكول سنتر ليوم (${d})`;
         } else {
-            query += `&sale_date=like.${monthVal}*`;
+            const ym = $("crmMonth").value || getLocalToday().slice(0, 7);
+            const { start, end } = getMonthBounds(ym);
+            q += `&order_date=gte.${start}&order_date=lte.${end}`;
+            $("crmHeroTitle").textContent = `صافي مبيعات الكول سنتر لشهر (${ym})`;
+        }
+        if (branch !== "ALL") {
+            q += `&assigned_branch=eq.${encodeURIComponent(branch)}`;
         }
 
-        try {
-            const sales = await supaGet(query);
-            let net = 0;
-            let cashSum = 0, cashCnt = 0, cashRetCnt = 0;
-            let instaSum = 0, instaCnt = 0, instaRetCnt = 0;
-            let validSalesCount = 0, totalReturnsCount = 0;
+        const [orders, custs] = await Promise.all([
+            supaGet(`crm_orders?${q}`),
+            supaGet(`crm_customers?select=id&limit=5000`).catch(() => [])
+        ]);
 
-            const salesBody = document.getElementById('salesBody');
-            salesBody.innerHTML = '';
+        crmOrdersCache = orders || [];
+        crmCustomersTotal = (custs || []).length;
 
-            const validSaleKeys = new Set();
-            const saleIdsSet = new Set();
+        // تعبئة فلتر الموظفين (Agents) ديناميكياً من الأوردرات
+        const prevAg = $("crmAgentFilter").value;
+        const agSet = Array.from(new Set(crmOrdersCache.map(o => o.agent_name || o.agent_username || "غير محدد"))).sort();
+        $("crmAgentFilter").innerHTML = `<option value="ALL">جميع الموظفين</option>` +
+            agSet.map(a => `<option value="${esc(a)}" ${a === prevAg ? "selected" : ""}>${esc(a)}</option>`).join("");
 
-            if (!Array.isArray(sales) || sales.length === 0) {
-                salesBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد فواتير مسجلة في هذه الفترة</td></tr>';
-            } else {
-                sales.forEach((s, idx) => {
-                    const amt = parseFloat(s.total_amount || 0);
-                    const isReturn = amt < 0;
-                    const pm = (s.payment_method || 'كاش').trim();
-                    const isInsta = pm.includes('انستا') || pm.toLowerCase().includes('insta');
-                    const saleId = s.local_sale_id ?? s.local_invoice_id;
-
-                    if (saleId !== null && saleId !== undefined) {
-                        validSaleKeys.add(`${s.branch_name}__${saleId}`);
-                        saleIdsSet.add(saleId);
-                    }
-
-                    net += amt;
-                    if (isReturn) totalReturnsCount++;
-                    else if (amt > 0) validSalesCount++;
-
-                    if (isInsta) {
-                        instaSum += amt;
-                        if (isReturn) instaRetCnt++;
-                        else if (amt > 0) instaCnt++;
-                    } else {
-                        cashSum += amt;
-                        if (isReturn) cashRetCnt++;
-                        else if (amt > 0) cashCnt++;
-                    }
-
-                    const payBadge = isInsta
-                        ? `<span class="badge-pay pay-insta">📱 انستا باي</span>`
-                        : `<span class="badge-pay pay-cash">💵 كاش</span>`;
-
-                    const retBadge = isReturn ? `<span class="badge-ret">↩️ مرتجع</span>` : '';
-                    const noteHtml = s.notes ? `<span class="note-txt">📝 ${s.notes}</span>` : '';
-                    const timeStr = formatCairoTime(s.created_at);
-                    const numLabel = saleId ? `#${saleId}` : `#${sales.length - idx}`;
-
-                    salesBody.innerHTML += `
-                        <tr>
-                            <td style="font-weight:700;">${numLabel}</td>
-                            <td>
-                                <div class="badge-branch">${s.branch_name || ''}</div><br>
-                                ${payBadge}${retBadge}
-                                ${timeStr ? `<span class="time-txt"> • ${timeStr}</span>` : ''}
-                                ${noteHtml}
-                            </td>
-                            <td class="${amt >= 0 ? 'amount-pos' : 'amount-neg'}">${amt.toFixed(2)}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            document.getElementById('netTotal').innerText = `${net.toFixed(2)} ج.م`;
-            document.getElementById('cashTotal').innerText = `${cashSum.toFixed(2)} ج.م`;
-            document.getElementById('cashCount').innerText = cashRetCnt > 0
-                ? `${cashCnt} بيع • ${cashRetCnt} مرتجع`
-                : `${cashCnt} فاتورة`;
-
-            document.getElementById('instaTotal').innerText = `${instaSum.toFixed(2)} ج.م`;
-            document.getElementById('instaCount').innerText = instaRetCnt > 0
-                ? `${instaCnt} بيع • ${instaRetCnt} مرتجع`
-                : `${instaCnt} فاتورة`;
-
-            document.getElementById('invCount').innerText = validSalesCount;
-            document.getElementById('retCountSub').innerText = `${totalReturnsCount} مرتجع`;
-            document.getElementById('avgInv').innerText = validSalesCount > 0
-                ? `${(net / validSalesCount).toFixed(2)} ج.م`
-                : '0.00 ج.م';
-
-            const topBody = document.getElementById('topItemsBody');
-            const saleIds = Array.from(saleIdsSet);
-
-            if (saleIds.length === 0) {
-                topBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد أصناف مباعة في هذه الفترة</td></tr>';
-            } else {
-                const chunks = [];
-                for (let i = 0; i < saleIds.length; i += 150) {
-                    chunks.push(saleIds.slice(i, i + 150));
-                }
-
-                const itemResponses = await Promise.all(chunks.map(chunk => {
-                    let itemsQuery = `cloud_sale_items?select=*&local_sale_id=in.(${chunk.join(',')})`;
-                    if (branch !== 'ALL') {
-                        itemsQuery += `&branch_name=eq.${encodeURIComponent(branch)}`;
-                    }
-                    return supaGet(itemsQuery);
-                }));
-
-                const items = itemResponses.flat();
-                const map = {};
-
-                items.forEach(it => {
-                    const itemSaleId = it.local_sale_id ?? it.local_invoice_id;
-                    if (!validSaleKeys.has(`${it.branch_name}__${itemSaleId}`)) return;
-
-                    const name = (it.product_name || 'صنف').trim();
-                    if (!map[name]) {
-                        map[name] = { qty: 0, total: 0, unit: (it.unit || '').trim() };
-                    }
-                    map[name].qty += parseFloat(it.quantity || 0);
-                    map[name].total += parseFloat(it.subtotal || 0);
-                    if (!map[name].unit && it.unit) {
-                        map[name].unit = it.unit.trim();
-                    }
-                });
-
-                const sorted = Object.entries(map)
-                    .filter(([, info]) => info.qty > 0 || info.total > 0)
-                    .sort((a, b) => b[1].total - a[1].total);
-
-                topBody.innerHTML = '';
-                if (sorted.length === 0) {
-                    topBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد أصناف مباعة</td></tr>';
-                } else {
-                    sorted.forEach(([name, info]) => {
-                        const cleanQty = Math.round(info.qty * 100) / 100;
-                        const unitSpan = info.unit ? ` <span class="unit-txt">${info.unit}</span>` : '';
-                        topBody.innerHTML += `
-                            <tr>
-                                <td style="font-weight:700;">${name}</td>
-                                <td>${cleanQty}${unitSpan}</td>
-                                <td class="amount-pos">${info.total.toFixed(2)}</td>
-                            </tr>
-                        `;
-                    });
-                }
-            }
-
-            const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            statusEl.innerText = `🟢 متصل بالسحابة • آخر تحديث ${nowTime}`;
-        } catch (err) {
-            console.error(err);
-            statusEl.innerText = `🔴 تعذر الاتصال بالسحابة (${err.message})`;
-        }
+        renderCrmViews();
+        setSyncStatus(true);
+    } catch (e) {
+        console.error(e);
+        setSyncStatus(false, e.message);
+    } finally {
+        btn.disabled = false;
     }
+}
 
-    async function loadSuppliersData() {
-        const supSel = document.getElementById('supplierSelect');
-        const chosenSup = supSel.value;
-        const dateVal = document.getElementById('supDateInput').value;
-        const monthVal = document.getElementById('supMonthInput').value;
-        const statusEl = document.getElementById('syncStatus');
+function renderCrmViews() {
+    const stF = $("crmStatusFilter").value;
+    const agF = $("crmAgentFilter").value;
+    const qTxt = ($("crmQuickSearch").value || "").trim().toLowerCase();
 
-        if (supMode === 'day') {
-            document.getElementById('supNetLabel').innerText = `إجمالي توريدات يوم (${dateVal})`;
-        } else if (supMode === 'month') {
-            document.getElementById('supNetLabel').innerText = `إجمالي توريدات شهر (${monthVal})`;
+    const filtered = crmOrdersCache.filter(o => {
+        if (stF !== "ALL" && o.status !== stF) return false;
+        const ag = o.agent_name || o.agent_username || "غير محدد";
+        if (agF !== "ALL" && ag !== agF) return false;
+        if (qTxt) {
+            const hay = `${o.id} ${o.customer_name || ""} ${o.customer_phone || ""} ${o.area || ""} ${ag}`.toLowerCase();
+            if (!hay.includes(qTxt)) return false;
+        }
+        return true;
+    });
+
+    let netSales = 0, delivCnt = 0, activeCnt = 0, cancelCnt = 0, shipSum = 0;
+    const byAgent = {};
+    const byStatus = {};
+
+    filtered.forEach(o => {
+        const amt = parseFloat(o.total_amount || 0);
+        const st = o.status || "جديد";
+        const isBad = (st === "ملغي" || st === "مرتجع");
+        const ag = o.agent_name || o.agent_username || "غير محدد";
+
+        if (!isBad) {
+            netSales += amt;
+            shipSum += parseFloat(o.shipping_fee || 0);
+        }
+        if (st === "تم التسليم") delivCnt++;
+        else if (isBad) cancelCnt++;
+        else activeCnt++;
+
+        if (!byAgent[ag]) byAgent[ag] = { cnt: 0, deliv: 0, cancel: 0, sales: 0 };
+        byAgent[ag].cnt++;
+        if (st === "تم التسليم") byAgent[ag].deliv++;
+        if (isBad) byAgent[ag].cancel++;
+        else byAgent[ag].sales += amt;
+
+        if (!byStatus[st]) byStatus[st] = { cnt: 0, val: 0 };
+        byStatus[st].cnt++;
+        byStatus[st].val += amt;
+    });
+
+    $("crmHeroVal").textContent = `${fmt(netSales)} ج.م`;
+    $("crmHeroSub").textContent = `عدد الأوردرات: ${filtered.length} • إجمالي الشحن: ${fmt(shipSum)} ج.م • قاعدة العملاء: ${crmCustomersTotal}`;
+    $("crmTotalCnt").textContent = String(filtered.length);
+    $("crmDelivCnt").textContent = String(delivCnt);
+    $("crmActiveCnt").textContent = String(activeCnt);
+    $("crmCancelCnt").textContent = String(cancelCnt);
+    $("crmCustCnt").textContent = String(crmCustomersTotal);
+
+    const agRows = Object.entries(byAgent).sort((a, b) => b[1].sales - a[1].sales);
+    $("crmAgentsBody").innerHTML = agRows.length
+        ? agRows.map(([ag, d]) => `<tr>
+            <td><b>${esc(ag)}</b></td>
+            <td>${d.cnt}</td>
+            <td style="color:#15803d;font-weight:700">${d.deliv}</td>
+            <td style="color:#b91c1c;font-weight:700">${d.cancel}</td>
+            <td style="font-weight:800;color:#1d4ed8">${fmt(d.sales)}</td>
+        </tr>`).join("")
+        : `<tr><td colspan="5" class="empty-row">لا توجد بيانات</td></tr>`;
+
+    const stRows = Object.entries(byStatus);
+    $("crmStatusBody").innerHTML = stRows.length
+        ? stRows.map(([st, d]) => `<tr>
+            <td><span class="badge ${crmBadgeClass(st)}">${esc(st)}</span></td>
+            <td><b>${d.cnt}</b></td>
+            <td style="font-weight:800">${fmt(d.val)} ج.م</td>
+        </tr>`).join("")
+        : `<tr><td colspan="3" class="empty-row">لا توجد بيانات</td></tr>`;
+
+    $("crmOrdersBody").innerHTML = filtered.length
+        ? filtered.map(o => `<tr>
+            <td><b>#${esc(o.id)}</b></td>
+            <td style="white-space:nowrap">${esc(o.order_date || "")}</td>
+            <td><b>${esc(o.customer_name || "")}</b><br><small style="color:#1d4ed8;font-weight:700" dir="ltr">${esc(o.customer_phone || "")}</small></td>
+            <td><b>${esc(o.area || "-")}</b><br><small style="color:#64748b">${esc(o.assigned_branch || "")}</small></td>
+            <td><small style="font-weight:700">${esc(o.agent_name || o.agent_username || "")}</small></td>
+            <td><span class="badge ${crmBadgeClass(o.status)}">${esc(o.status || "جديد")}</span></td>
+            <td style="font-weight:800;color:#047857;white-space:nowrap">${fmt(o.total_amount)} ج.م</td>
+            <td><button class="btn-sm btn-dark" onclick="showCrmOrderDetails(${Number(o.id)})">👁️ عرض</button></td>
+        </tr>`).join("")
+        : `<tr><td colspan="8" class="empty-row">لا توجد أوردرات كول سنتر في هذه الفترة</td></tr>`;
+}
+
+async function showCrmOrderDetails(orderId) {
+    const ord = crmOrdersCache.find(x => Number(x.id) === Number(orderId));
+    if (!ord) return;
+    try {
+        const items = await supaGet(`crm_order_items?order_id=eq.${orderId}`);
+        const rows = (items || []).length
+            ? items.map((it, idx) => `<tr>
+                <td>${idx + 1}</td>
+                <td><b>${esc(it.product_name)}</b> <small>${esc(it.unit || "")}</small></td>
+                <td>${esc(it.quantity)}</td>
+                <td>${fmt(it.unit_price)}</td>
+                <td style="font-weight:800;color:#047857">${fmt(it.subtotal)}</td>
+            </tr>`).join("")
+            : `<tr><td colspan="5" class="empty-row">لا توجد أصناف مسجلة</td></tr>`;
+
+        $("modalTitle").textContent = `📞 تفاصيل أوردر كول سنتر #${ord.id}`;
+        $("modalBody").innerHTML = `
+            <div style="background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px;line-height:1.8;font-size:0.88rem;">
+                <div><b>العميل:</b> ${esc(ord.customer_name)} • <b>الهاتف:</b> <span dir="ltr">${esc(ord.customer_phone)}</span></div>
+                <div><b>المنطقة:</b> ${esc(ord.area || "-")} • <b>العنوان:</b> ${esc(ord.address || "-")}</div>
+                <div><b>جهة الصرف:</b> ${esc(ord.assigned_branch || "-")} • <b>الموظف:</b> ${esc(ord.agent_name || ord.agent_username || "-")}</div>
+                <div><b>الحالة:</b> <span class="badge ${crmBadgeClass(ord.status)}">${esc(ord.status)}</span> • <b>الدفع:</b> ${esc(ord.payment_method || "-")}</div>
+                ${ord.notes ? `<div><b>ملاحظات:</b> ${esc(ord.notes)}</div>` : ""}
+            </div>
+            <div class="table-wrap">
+                <table><thead><tr><th>م</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table>
+            </div>
+            <div style="margin-top:12px;background:#ecfdf5;border:1px solid #a7f3d0;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;font-weight:800;">
+                <span>الشحن: ${fmt(ord.shipping_fee)} | الخصم: ${fmt(ord.discount_amount)}</span>
+                <span style="color:#047857">الإجمالي: ${fmt(ord.total_amount)} ج.م</span>
+            </div>`;
+        $("detailModal").style.display = "flex";
+    } catch (e) {
+        alert("تعذر جلب تفاصيل الأوردر");
+    }
+}
+
+// =========================================================================
+// 3. حساب الموردين
+// =========================================================================
+function setSupMode(mode) {
+    supMode = mode;
+    $("supModeDay").classList.toggle("active", mode === "day");
+    $("supModeMonth").classList.toggle("active", mode === "month");
+    $("supModeAll").classList.toggle("active", mode === "all");
+    $("supDayWrap").classList.toggle("hidden", mode !== "day");
+    $("supMonthWrap").classList.toggle("hidden", mode !== "month");
+    $("supAllWrap").classList.toggle("hidden", mode !== "all");
+    loadSuppliersData();
+}
+
+async function loadSuppliersData() {
+    const btn = $("btnRefreshSup");
+    btn.disabled = true;
+    try {
+        let q = "select=*&order=supply_date.desc,id.desc&limit=2000";
+        if (supMode === "day") {
+            const d = $("supDate").value || getLocalToday();
+            q += `&supply_date=eq.${d}`;
+            $("supHeroTitle").textContent = `إجمالي التوريدات ليوم (${d})`;
+        } else if (supMode === "month") {
+            const ym = $("supMonth").value || getLocalToday().slice(0, 7);
+            const { start, end } = getMonthBounds(ym);
+            q += `&supply_date=gte.${start}&supply_date=lte.${end}`;
+            $("supHeroTitle").textContent = `إجمالي التوريدات لشهر (${ym})`;
         } else {
-            document.getElementById('supNetLabel').innerText = `إجمالي التوريدات (الكل)`;
+            $("supHeroTitle").textContent = "إجمالي جميع التوريدات المسجلة";
         }
 
-        try {
-            // تحديث قائمة أسماء الموردين تلقائياً
-            const allSupNamesRows = await supaGet(`cloud_supplier_invoices?select=supplier_name&order=supplier_name.asc`);
-            const uniqueSups = [...new Set((allSupNamesRows || []).map(r => (r.supplier_name || '').trim()).filter(Boolean))];
-            supSel.innerHTML = `<option value="ALL">جميع الموردين (${uniqueSups.length})</option>`;
-            uniqueSups.forEach(name => {
-                const opt = document.createElement('option');
-                opt.value = name;
-                opt.textContent = name;
-                if (name === chosenSup) opt.selected = true;
-                supSel.appendChild(opt);
-            });
+        const rows = await supaGet(`cloud_supplier_invoices?${q}`);
+        supInvoicesCache = rows || [];
 
-            let invQuery = `cloud_supplier_invoices?select=*&order=supply_date.desc,id.desc`;
-            let itemQuery = `cloud_supplier_invoice_items?select=*`;
+        const prevSup = $("supNameFilter").value;
+        const supNames = Array.from(new Set(supInvoicesCache.map(r => r.supplier_name || "غير محدد"))).sort();
+        $("supNameFilter").innerHTML = `<option value="ALL">جميع الموردين</option>` +
+            supNames.map(s => `<option value="${esc(s)}" ${s === prevSup ? "selected" : ""}>${esc(s)}</option>`).join("");
 
-            if (chosenSup !== 'ALL') {
-                invQuery += `&supplier_name=eq.${encodeURIComponent(chosenSup)}`;
-                itemQuery += `&supplier_name=eq.${encodeURIComponent(chosenSup)}`;
-            }
-            if (supMode === 'day') {
-                invQuery += `&supply_date=eq.${dateVal}`;
-                itemQuery += `&supply_date=eq.${dateVal}`;
-            } else if (supMode === 'month') {
-                invQuery += `&supply_date=like.${monthVal}*`;
-                itemQuery += `&supply_date=like.${monthVal}*`;
-            }
-
-            const [invs, items] = await Promise.all([supaGet(invQuery), supaGet(itemQuery)]);
-
-            let totalAll = 0, cashSum = 0, cashCnt = 0, instaSum = 0, instaCnt = 0;
-            const accMap = {};
-
-            const invBody = document.getElementById('supInvoicesBody');
-            invBody.innerHTML = '';
-
-            if (!Array.isArray(invs) || invs.length === 0) {
-                invBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد فواتير توريد في هذه الفترة</td></tr>';
-            } else {
-                invs.forEach(inv => {
-                    const amt = parseFloat(inv.total_amount || 0);
-                    const pm = (inv.payment_method || 'كاش').trim();
-                    const isInsta = pm.includes('انستا') || pm.toLowerCase().includes('insta');
-                    const sName = (inv.supplier_name || 'مورد').trim();
-
-                    totalAll += amt;
-                    if (isInsta) { instaSum += amt; instaCnt++; }
-                    else { cashSum += amt; cashCnt++; }
-
-                    if (!accMap[sName]) accMap[sName] = { cnt: 0, total: 0, cash: 0, insta: 0 };
-                    accMap[sName].cnt += 1;
-                    accMap[sName].total += amt;
-                    if (isInsta) accMap[sName].insta += amt;
-                    else accMap[sName].cash += amt;
-
-                    const payBadge = isInsta
-                        ? `<span class="badge-pay pay-insta">📱 انستا باي</span>`
-                        : `<span class="badge-pay pay-cash">💵 كاش</span>`;
-                    const noteHtml = inv.notes ? `<span class="note-txt">📝 ${inv.notes}</span>` : '';
-
-                    invBody.innerHTML += `
-                        <tr>
-                            <td style="font-weight:700;">#${inv.local_invoice_id || inv.id}</td>
-                            <td>
-                                <div class="badge-branch">${sName}</div><br>
-                                ${payBadge}
-                                <span class="time-txt"> • ${inv.supply_date || ''}</span>
-                                ${noteHtml}
-                            </td>
-                            <td class="amount-sup">${amt.toFixed(2)}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            document.getElementById('supNetTotal').innerText = `${totalAll.toFixed(2)} ج.م`;
-            document.getElementById('supCashTotal').innerText = `${cashSum.toFixed(2)} ج.م`;
-            document.getElementById('supCashCount').innerText = `${cashCnt} فاتورة`;
-            document.getElementById('supInstaTotal').innerText = `${instaSum.toFixed(2)} ج.م`;
-            document.getElementById('supInstaCount').innerText = `${instaCnt} فاتورة`;
-
-            // ملخص حسابات الموردين
-            const accBody = document.getElementById('supAccountsBody');
-            const sortedAcc = Object.entries(accMap).sort((a, b) => b[1].total - a[1].total);
-            accBody.innerHTML = '';
-            if (sortedAcc.length === 0) {
-                accBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد حسابات موردين</td></tr>';
-            } else {
-                sortedAcc.forEach(([name, info]) => {
-                    accBody.innerHTML += `
-                        <tr>
-                            <td style="font-weight:700;">
-                                ${name}
-                                <span class="note-txt">💵 ${info.cash.toFixed(0)} • 📱 ${info.insta.toFixed(0)}</span>
-                            </td>
-                            <td>${info.cnt}</td>
-                            <td class="amount-sup">${info.total.toFixed(2)}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            // ملخص المواد الخام المورّدة
-            const itemMap = {};
-            if (Array.isArray(items)) {
-                items.forEach(it => {
-                    const key = `${(it.product_name || 'مادة خام').trim()}__${(it.unit || 'كيلو').trim()}`;
-                    if (!itemMap[key]) {
-                        itemMap[key] = {
-                            name: (it.product_name || 'مادة خام').trim(),
-                            unit: (it.unit || 'كيلو').trim(),
-                            qty: 0,
-                            total: 0
-                        };
-                    }
-                    itemMap[key].qty += parseFloat(it.quantity || 0);
-                    itemMap[key].total += parseFloat(it.subtotal || 0);
-                });
-            }
-
-            const sortedItems = Object.values(itemMap).sort((a, b) => b.total - a.total);
-            const itemsBody = document.getElementById('supItemsBody');
-            itemsBody.innerHTML = '';
-            if (sortedItems.length === 0) {
-                itemsBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#94a3b8;">لا توجد مواد خام مورّدة في هذه الفترة</td></tr>';
-            } else {
-                sortedItems.forEach(info => {
-                    const cleanQty = Math.round(info.qty * 100) / 100;
-                    itemsBody.innerHTML += `
-                        <tr>
-                            <td style="font-weight:700;">${info.name}</td>
-                            <td>${cleanQty} <span class="unit-txt">${info.unit}</span></td>
-                            <td class="amount-sup">${info.total.toFixed(2)}</td>
-                        </tr>
-                    `;
-                });
-            }
-
-            const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            statusEl.innerText = `🟢 متصل بالسحابة • آخر تحديث ${nowTime}`;
-        } catch (err) {
-            console.error(err);
-            statusEl.innerText = `🔴 تأكد من إنشاء جداول الموردين في Supabase (${err.message})`;
-        }
+        renderSuppliersViews();
+        setSyncStatus(true);
+    } catch (e) {
+        console.error(e);
+        setSyncStatus(false, e.message);
+    } finally {
+        btn.disabled = false;
     }
+}
 
-    loadData();
+function renderSuppliersViews() {
+    const supF = $("supNameFilter").value;
+    const list = supInvoicesCache.filter(r => supF === "ALL" || (r.supplier_name || "غير محدد") === supF);
+
+    let tot = 0, cash = 0, trf = 0;
+    const bySup = {};
+    list.forEach(inv => {
+        const amt = parseFloat(inv.total_amount || 0);
+        const pm = (inv.payment_method || "كاش").trim();
+        const sn = inv.supplier_name || "غير محدد";
+        tot += amt;
+        const isCash = pm === "كاش" || pm.includes("نقد");
+        if (isCash) cash += amt; else trf += amt;
+
+        if (!bySup[sn]) bySup[sn] = { cnt: 0, cash: 0, trf: 0, tot: 0 };
+        bySup[sn].cnt++;
+        bySup[sn].tot += amt;
+        if (isCash) bySup[sn].cash += amt; else bySup[sn].trf += amt;
+    });
+
+    $("supHeroVal").textContent = `${fmt(tot)} ج.م`;
+    $("supHeroSub").textContent = `عدد فواتير التوريد: ${list.length}`;
+    $("supCash").textContent = `${fmt(cash)} ج.م`;
+    $("supTransfer").textContent = `${fmt(trf)} ج.م`;
+    $("supCount").textContent = String(list.length);
+
+    const sRows = Object.entries(bySup).sort((a, b) => b[1].tot - a[1].tot);
+    $("supSummaryBody").innerHTML = sRows.length
+        ? sRows.map(([sn, d]) => `<tr>
+            <td><b>${esc(sn)}</b></td>
+            <td>${d.cnt}</td>
+            <td style="color:#15803d;font-weight:700">${fmt(d.cash)}</td>
+            <td style="color:#1d4ed8;font-weight:700">${fmt(d.trf)}</td>
+            <td style="font-weight:800;color:#92400e">${fmt(d.tot)} ج.م</td>
+        </tr>`).join("")
+        : `<tr><td colspan="5" class="empty-row">لا توجد فواتير توريد في هذه الفترة</td></tr>`;
+
+    $("supInvoicesBody").innerHTML = list.length
+        ? list.map(inv => `<tr>
+            <td><b>#${esc(inv.local_invoice_id || inv.id)}</b></td>
+            <td style="white-space:nowrap">${esc(inv.supply_date || "")}</td>
+            <td><b>${esc(inv.supplier_name || "")}</b></td>
+            <td>${esc(inv.payment_method || "كاش")}</td>
+            <td style="font-weight:800;color:#b45309;white-space:nowrap">${fmt(inv.total_amount)} ج.م</td>
+            <td><small>${esc(inv.notes || "-")}</small></td>
+            <td><button class="btn-sm btn-dark" onclick="showSupplierInvoiceDetails(${Number(inv.local_invoice_id || inv.id)})">👁️ الأصناف</button></td>
+        </tr>`).join("")
+        : `<tr><td colspan="7" class="empty-row">لا توجد فواتير مسجلة</td></tr>`;
+}
+
+async function showSupplierInvoiceDetails(localInvId) {
+    const inv = supInvoicesCache.find(x => Number(x.local_invoice_id || x.id) === Number(localInvId));
+    if (!inv) return;
+    try {
+        const items = await supaGet(`cloud_supplier_invoice_items?local_invoice_id=eq.${localInvId}`);
+        const rows = (items || []).length
+            ? items.map((it, i) => `<tr>
+                <td>${i + 1}</td>
+                <td><b>${esc(it.product_name)}</b> <small>${esc(it.unit || "")}</small></td>
+                <td>${esc(it.quantity)}</td>
+                <td>${fmt(it.unit_price)}</td>
+                <td style="font-weight:800;color:#b45309">${fmt(it.subtotal)}</td>
+            </tr>`).join("")
+            : `<tr><td colspan="5" class="empty-row">لا توجد أصناف مسجلة لهذه الفاتورة</td></tr>`;
+
+        $("modalTitle").textContent = `🚚 فاتورة توريد #${localInvId} — ${inv.supplier_name}`;
+        $("modalBody").innerHTML = `
+            <div style="background:#fffbeb;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:0.88rem;line-height:1.8;">
+                <div><b>المورد:</b> ${esc(inv.supplier_name)} • <b>التاريخ:</b> ${esc(inv.supply_date)}</div>
+                <div><b>الدفع:</b> ${esc(inv.payment_method || "كاش")} • <b>الإجمالي:</b> <b>${fmt(inv.total_amount)} ج.م</b></div>
+                ${inv.notes ? `<div><b>ملاحظات:</b> ${esc(inv.notes)}</div>` : ""}
+            </div>
+            <div class="table-wrap">
+                <table><thead><tr><th>م</th><th>المادة الخام</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table>
+            </div>`;
+        $("detailModal").style.display = "flex";
+    } catch (e) {
+        alert("تعذر جلب أصناف فاتورة التوريد");
+    }
+}
+
+// التشغيل الأولي + تحديث تلقائي كل 45 ثانية للتبويب النشط
+window.onload = () => {
+    const today = getLocalToday();
+    const ym = today.slice(0, 7);
+    $("salesDate").value = today;
+    $("salesMonth").value = ym;
+    $("crmDate").value = today;
+    $("crmMonth").value = ym;
+    $("supDate").value = today;
+    $("supMonth").value = ym;
+    loadBranchSales();
+
     setInterval(() => {
-        if (activeSection === 'sales') loadData();
-        else loadSuppliersData();
-    }, 20000);
+        if (document.hidden) return;
+        if (activeMainTab === "sales") loadBranchSales();
+        else if (activeMainTab === "crm") loadCrmData();
+        else if (activeMainTab === "suppliers") loadSuppliersData();
+    }, 45000);
+};
 </script>
-
 </body>
 </html>
