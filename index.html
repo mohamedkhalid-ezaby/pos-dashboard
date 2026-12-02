@@ -251,7 +251,6 @@
                 <option value="ALL">جميع الفروع (الإجمالي العام)</option>
                 <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
                 <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
-                <option value="فرع 6 أكتوبر (الحي الأول)">فرع 6 أكتوبر (الحي الأول)</option>
                 <option value="فرع المقطم">فرع المقطم</option>
                 <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
                 <option value="فرع المنوفية">فرع المنوفية</option>
@@ -287,7 +286,7 @@
             <div class="card-title"><span>🏢 تفصيل المبيعات حسب الفرع</span></div>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>الفرع</th><th>الفواتير</th><th>كاش</th><th>انستا باي</th><th>الإجمالي</th></tr></thead>
+                    <thead><tr><th>الفرع / الموقع</th><th>الفواتير</th><th>كاش</th><th>انستا باي</th><th>إجمالي البيع</th><th>مصروفات معتمدة</th><th>💎 صافي البيع</th></tr></thead>
                     <tbody id="salesByBranchBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
                 </table>
             </div>
@@ -322,8 +321,7 @@
                         <option value="المصنع الرئيسي">المصنع الرئيسي</option>
                         <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
                         <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
-                        <option value="فرع 6 أكتوبر (الحي الأول)">فرع 6 أكتوبر (الحي الأول)</option>
-                        <option value="فرع المقطم">فرع المقطم</option>
+                                <option value="فرع المقطم">فرع المقطم</option>
                         <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
                         <option value="فرع المنوفية">فرع المنوفية</option>
                     </select>
@@ -468,6 +466,7 @@
         <div class="kpi-grid">
             <div class="kpi-item green"><div class="k-lbl">💵 مدفوع كاش</div><div class="k-val" id="supCash">0.00 ج.م</div></div>
             <div class="kpi-item blue"><div class="k-lbl">📱 انستا باي / تحويل</div><div class="k-val" id="supTransfer">0.00 ج.م</div></div>
+            <div class="kpi-item red"><div class="k-lbl">📒 آجل (مديونية)</div><div class="k-val" id="supCredit">0.00 ج.م</div></div>
             <div class="kpi-item amber"><div class="k-lbl">🧾 عدد الفواتير</div><div class="k-val" id="supCount">0</div></div>
         </div>
 
@@ -475,7 +474,7 @@
             <div class="card-title"><span>📊 إجماليات كل مورد</span></div>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>اسم المورد</th><th>عدد الفواتير</th><th>كاش</th><th>انستا باي/تحويل</th><th>الإجمالي (ج.م)</th></tr></thead>
+                    <thead><tr><th>اسم المورد</th><th>عدد الفواتير</th><th>كاش</th><th>انستا باي</th><th>آجل</th><th>الإجمالي (ج.م)</th></tr></thead>
                     <tbody id="supSummaryBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
                 </table>
             </div>
@@ -621,7 +620,7 @@ async function loadBranchSales() {
             supaGet(`cloud_branch_expenses?${qExp}`).catch(() => [])
         ]);
 
-        let total = 0, cash = 0, insta = 0;
+        let total = 0, cash = 0, insta = 0, expTot = 0;
         const byBranch = {};
         const saleIdSet = new Set();
 
@@ -633,7 +632,7 @@ async function loadBranchSales() {
             if (pm === "انستا باي" || pm.includes("انستا")) insta += amt;
             else cash += amt;
 
-            if (!byBranch[b]) byBranch[b] = { cnt: 0, cash: 0, insta: 0, total: 0 };
+            if (!byBranch[b]) byBranch[b] = { cnt: 0, cash: 0, insta: 0, total: 0, exp: 0 };
             byBranch[b].cnt += 1;
             byBranch[b].total += amt;
             if (pm === "انستا باي" || pm.includes("انستا")) byBranch[b].insta += amt;
@@ -642,26 +641,39 @@ async function loadBranchSales() {
             if (s.local_sale_id != null) saleIdSet.add(s.local_sale_id);
         });
 
-        const expTot = (expenses || []).reduce((acc, e) => acc + parseFloat(e.amount || 0), 0);
+        (expenses || []).forEach(e => {
+            const ea = parseFloat(e.amount || 0);
+            const b = e.branch_name || "غير محدد";
+            expTot += ea;
+            if (!byBranch[b]) byBranch[b] = { cnt: 0, cash: 0, insta: 0, total: 0, exp: 0 };
+            byBranch[b].exp += ea;
+        });
 
-        $("salesHeroTitle").textContent = titleScope;
-        $("salesHeroVal").textContent = `${fmt(total)} ج.م`;
-        $("salesHeroSub").textContent = `عدد الفواتير: ${(sales || []).length}` + (expTot > 0 ? ` • صافي بعد المصروفات: ${fmt(total - expTot)} ج.م` : "");
+        const netAfterExp = total - expTot;
+
+        $("salesHeroTitle").textContent = titleScope + " (بعد خصم المصروفات المعتمدة)";
+        $("salesHeroVal").textContent = `${fmt(netAfterExp)} ج.م`;
+        $("salesHeroSub").textContent = `إجمالي البيع: ${fmt(total)} ج.م • المصروفات المعتمدة: -${fmt(expTot)} ج.م • عدد الفواتير: ${(sales || []).length}`;
         $("salesCash").textContent = `${fmt(cash)} ج.م`;
         $("salesInsta").textContent = `${fmt(insta)} ج.م`;
         $("salesCount").textContent = String((sales || []).length);
         $("salesExpenses").textContent = `${fmt(expTot)} ج.م`;
 
-        const bRows = Object.entries(byBranch).sort((a, b) => b[1].total - a[1].total);
+        const bRows = Object.entries(byBranch).sort((a, b) => (b[1].total - b[1].exp) - (a[1].total - a[1].exp));
         $("salesByBranchBody").innerHTML = bRows.length
-            ? bRows.map(([bn, d]) => `<tr>
-                <td><b>${esc(bn)}</b></td>
-                <td>${d.cnt}</td>
-                <td style="color:#15803d;font-weight:700">${fmt(d.cash)}</td>
-                <td style="color:#1d4ed8;font-weight:700">${fmt(d.insta)}</td>
-                <td style="font-weight:800;color:#0f172a">${fmt(d.total)} ج.م</td>
-            </tr>`).join("")
-            : `<tr><td colspan="5" class="empty-row">لا توجد مبيعات مسجلة في هذه الفترة</td></tr>`;
+            ? bRows.map(([bn, d]) => {
+                const netB = d.total - d.exp;
+                return `<tr>
+                    <td><b>${esc(bn)}</b></td>
+                    <td>${d.cnt}</td>
+                    <td style="color:#15803d;font-weight:700">${fmt(d.cash)}</td>
+                    <td style="color:#1d4ed8;font-weight:700">${fmt(d.insta)}</td>
+                    <td style="font-weight:700;color:#0f172a">${fmt(d.total)}</td>
+                    <td style="color:#b91c1c;font-weight:700">${fmt(d.exp)}</td>
+                    <td style="font-weight:800;color:#047857">${fmt(netB)} ج.م</td>
+                </tr>`;
+            }).join("")
+            : `<tr><td colspan="7" class="empty-row">لا توجد مبيعات أو مصروفات مسجلة في هذه الفترة</td></tr>`;
 
         // جلب أصناف الفواتير المطابقة
         let itemsGrouped = {};
@@ -942,7 +954,7 @@ function renderSuppliersViews() {
     const supF = $("supNameFilter").value;
     const list = supInvoicesCache.filter(r => supF === "ALL" || (r.supplier_name || "غير محدد") === supF);
 
-    let tot = 0, cash = 0, trf = 0;
+    let tot = 0, cash = 0, trf = 0, cred = 0;
     const bySup = {};
     list.forEach(inv => {
         const amt = parseFloat(inv.total_amount || 0);
@@ -950,18 +962,24 @@ function renderSuppliersViews() {
         const sn = inv.supplier_name || "غير محدد";
         tot += amt;
         const isCash = pm === "كاش" || pm.includes("نقد");
-        if (isCash) cash += amt; else trf += amt;
+        const isCred = pm === "آجل" || pm.includes("اجل");
+        if (isCash) cash += amt;
+        else if (isCred) cred += amt;
+        else trf += amt;
 
-        if (!bySup[sn]) bySup[sn] = { cnt: 0, cash: 0, trf: 0, tot: 0 };
+        if (!bySup[sn]) bySup[sn] = { cnt: 0, cash: 0, trf: 0, cred: 0, tot: 0 };
         bySup[sn].cnt++;
         bySup[sn].tot += amt;
-        if (isCash) bySup[sn].cash += amt; else bySup[sn].trf += amt;
+        if (isCash) bySup[sn].cash += amt;
+        else if (isCred) bySup[sn].cred += amt;
+        else bySup[sn].trf += amt;
     });
 
     $("supHeroVal").textContent = `${fmt(tot)} ج.م`;
     $("supHeroSub").textContent = `عدد فواتير التوريد: ${list.length}`;
     $("supCash").textContent = `${fmt(cash)} ج.م`;
     $("supTransfer").textContent = `${fmt(trf)} ج.م`;
+    if ($("supCredit")) $("supCredit").textContent = `${fmt(cred)} ج.م`;
     $("supCount").textContent = String(list.length);
 
     const sRows = Object.entries(bySup).sort((a, b) => b[1].tot - a[1].tot);
@@ -971,9 +989,10 @@ function renderSuppliersViews() {
             <td>${d.cnt}</td>
             <td style="color:#15803d;font-weight:700">${fmt(d.cash)}</td>
             <td style="color:#1d4ed8;font-weight:700">${fmt(d.trf)}</td>
+            <td style="color:#b91c1c;font-weight:700">${fmt(d.cred)}</td>
             <td style="font-weight:800;color:#92400e">${fmt(d.tot)} ج.م</td>
         </tr>`).join("")
-        : `<tr><td colspan="5" class="empty-row">لا توجد فواتير توريد في هذه الفترة</td></tr>`;
+        : `<tr><td colspan="6" class="empty-row">لا توجد فواتير توريد في هذه الفترة</td></tr>`;
 
     $("supInvoicesBody").innerHTML = list.length
         ? list.map(inv => `<tr>
