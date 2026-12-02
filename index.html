@@ -43,15 +43,18 @@
             border-radius: 16px;
             padding: 6px;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
             box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
             margin-bottom: 16px;
         }
+        @media (max-width: 760px) {
+            .main-tabs { grid-template-columns: repeat(2, 1fr); }
+        }
         .main-tab-btn {
             border: none; background: transparent; color: #e2e8f0;
-            padding: 12px 10px; border-radius: 12px;
-            font-size: 1rem; font-weight: 800; cursor: pointer;
+            padding: 11px 8px; border-radius: 12px;
+            font-size: 0.92rem; font-weight: 800; cursor: pointer;
             transition: all 0.2s ease;
             display: flex; align-items: center; justify-content: center; gap: 6px;
         }
@@ -196,6 +199,17 @@
         .b-ship { background: #ffedd5; color: #9a3412; }
         .b-done { background: #dcfce7; color: #166534; }
         .b-bad { background: #fee2e2; color: #991b1b; }
+        .b-urgent { background: #dc2626; color: #ffffff; }
+        .alert-banner {
+            background: #fef2f2; border: 1.5px solid #f87171; border-radius: 14px;
+            padding: 12px 16px; margin-bottom: 14px; color: #991b1b;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; flex-wrap: wrap; font-weight: 800; font-size: 0.92rem;
+        }
+        .alert-banner.warn { background: #fff7ed; border-color: #fb923c; color: #9a3412; }
+        .btn-red { background: #dc2626; color: #fff; }
+        tr.row-overdue td { background: #fff1f2 !important; }
+        tr.row-soon td { background: #fff7ed !important; }
 
         /* المودال */
         .modal-bg {
@@ -221,7 +235,7 @@
 
 <header class="hero-header">
     <h1>🍯 عسل مناحل أحمد بن صبحي</h1>
-    <div class="sub">لوحة متابعة مبيعات الفروع والكول سنتر وحساب الموردين لحظة بلحظة</div>
+    <div class="sub">لوحة متابعة مبيعات الفروع والمصروفات والكول سنتر والموردين والمديونيات لحظة بلحظة</div>
     <div class="sync-pill">
         <span id="syncDot" class="sync-dot"></span>
         <span id="syncText">متصل بالسحابة • جاري التحديث...</span>
@@ -232,8 +246,10 @@
     <!-- ==================== 3 تبويبات رئيسية متجاورة ==================== -->
     <nav class="main-tabs">
         <button id="mTabSales" class="main-tab-btn active" onclick="switchMainTab('sales')">📊 مبيعات الفروع</button>
-        <button id="mTabCrm" class="main-tab-btn" onclick="switchMainTab('crm')">📞 الكول سنتر (CRM)</button>
-        <button id="mTabSuppliers" class="main-tab-btn" onclick="switchMainTab('suppliers')">🚚 حساب الموردين</button>
+        <button id="mTabExpenses" class="main-tab-btn" onclick="switchMainTab('expenses')">💸 المصروفات</button>
+        <button id="mTabCrm" class="main-tab-btn" onclick="switchMainTab('crm')">📞 الكول سنتر</button>
+        <button id="mTabSuppliers" class="main-tab-btn" onclick="switchMainTab('suppliers')">🚚 الموردين</button>
+        <button id="mTabDebts" class="main-tab-btn" onclick="switchMainTab('debts')">📒 المديونيات</button>
     </nav>
 
     <!-- ================================================================== -->
@@ -298,6 +314,121 @@
                 <table>
                     <thead><tr><th>الصنف</th><th>الوحدة</th><th>الكمية</th><th>الإجمالي (ج.م)</th></tr></thead>
                     <tbody id="salesItemsBody"><tr><td colspan="4" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================== -->
+    <!-- 1.5 قسم المصروفات (الفروع الـ 5 + المصنع الرئيسي) -->
+    <!-- ================================================================== -->
+    <section id="secExpenses" class="hidden">
+        <div class="card">
+            <div class="sub-toggle sub-toggle-3">
+                <button id="expModeDay" class="sub-btn" onclick="setExpMode('day')">📅 مصروفات يوم محدد</button>
+                <button id="expModeMonth" class="sub-btn active" onclick="setExpMode('month')">🗓️ مصروفات الشهر بالكامل</button>
+                <button id="expModeAll" class="sub-btn" onclick="setExpMode('all')">📚 الكل</button>
+            </div>
+
+            <div class="form-grid-3">
+                <div>
+                    <label>🏢 الفرع / الموقع:</label>
+                    <select id="expBranchFilter" onchange="loadExpensesData()">
+                        <option value="ALL">الكل (الفروع والمصنع)</option>
+                        <option value="المصنع الرئيسي">🏭 المصنع الرئيسي</option>
+                        <option value="فرع مدينة نصر (عباس العقاد)">فرع مدينة نصر (عباس العقاد)</option>
+                        <option value="الفرع الرئيسي - 6 أكتوبر (جيل 2000)">الفرع الرئيسي - 6 أكتوبر (جيل 2000)</option>
+                        <option value="فرع المقطم">فرع المقطم</option>
+                        <option value="فرع الغربية (طنطا)">فرع الغربية (طنطا)</option>
+                        <option value="فرع المنوفية">فرع المنوفية</option>
+                    </select>
+                </div>
+                <div>
+                    <label>📌 حالة الاعتماد:</label>
+                    <select id="expStatusFilter" onchange="renderExpensesViews()">
+                        <option value="ALL">جميع الحالات</option>
+                        <option value="approved">✅ معتمد فقط</option>
+                        <option value="pending">⏳ بانتظار الموافقة</option>
+                        <option value="rejected">❌ مرفوض فقط</option>
+                    </select>
+                </div>
+                <div>
+                    <div id="expDayWrap" class="hidden">
+                        <label>📅 اختر التاريخ:</label>
+                        <input type="date" id="expDate" onchange="loadExpensesData()">
+                    </div>
+                    <div id="expMonthWrap">
+                        <label>🗓️ اختر الشهر:</label>
+                        <input type="month" id="expMonth" onchange="loadExpensesData()">
+                    </div>
+                    <div id="expAllWrap" class="hidden">
+                        <label>النطاق:</label>
+                        <input type="text" value="عرض جميع المصروفات المسجلة" readonly style="background:#f8fafc;color:#475569;">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-refresh" id="btnRefreshExp" onclick="loadExpensesData()">🔄 تحديث بيانات المصروفات</button>
+        </div>
+
+        <div class="net-hero" style="background:#fff7ed;border-color:#fdba74;">
+            <div class="nh-label" id="expHeroTitle" style="color:#9a3412;">💸 إجمالي المصروفات المعتمدة</div>
+            <div class="nh-val" id="expHeroVal" style="color:#c2410c;">0.00 ج.م</div>
+            <div class="nh-sub" id="expHeroSub">جاري التحميل...</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-item amber"><div class="k-lbl">⏳ بانتظار الموافقة</div><div class="k-val" id="expPendVal">0.00 ج.م</div></div>
+            <div class="kpi-item green"><div class="k-lbl">🏭 معتمد للمصنع</div><div class="k-val" id="expFactoryVal">0.00 ج.م</div></div>
+            <div class="kpi-item blue"><div class="k-lbl">🏢 معتمد للفروع</div><div class="k-val" id="expBranchesVal">0.00 ج.م</div></div>
+            <div class="kpi-item red"><div class="k-lbl">❌ مرفوض</div><div class="k-val" id="expRejVal">0.00 ج.م</div></div>
+            <div class="kpi-item purple"><div class="k-lbl">📋 إجمالي البنود</div><div class="k-val" id="expCntVal">0</div></div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="card">
+                <div class="card-title"><span>🏢 ملخص المصروفات حسب الفرع / الموقع</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>الفرع / الموقع</th><th>البنود</th><th>✅ معتمد</th><th>⏳ معلق</th><th>❌ مرفوض</th></tr></thead>
+                        <tbody id="expByBranchBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span>🏷️ المصروفات المعتمدة حسب البند</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>بند المصروف</th><th>العدد</th><th>الإجمالي المعتمد (ج.م)</th></tr></thead>
+                        <tbody id="expByCatBody"><tr><td colspan="3" class="empty-row">جاري التحميل...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>📋 سجل مصروفات الفروع والمصنع</span>
+                <input type="text" id="expSearch" placeholder="🔍 بحث بالبند أو البيان أو الفرع..." style="width:230px;margin:0;padding:6px 10px;font-size:0.84rem;" oninput="renderExpensesViews()">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>رقم</th>
+                            <th>التاريخ</th>
+                            <th>الفرع / الموقع</th>
+                            <th>البند</th>
+                            <th>البيان</th>
+                            <th>مصدر الصرف</th>
+                            <th>المبلغ</th>
+                            <th>الحالة</th>
+                            <th>قرار وملاحظات الإدارة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expListBody"><tr><td colspan="9" class="empty-row">جاري التحميل...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -466,7 +597,7 @@
         <div class="kpi-grid">
             <div class="kpi-item green"><div class="k-lbl">💵 مدفوع كاش</div><div class="k-val" id="supCash">0.00 ج.م</div></div>
             <div class="kpi-item blue"><div class="k-lbl">📱 انستا باي / تحويل</div><div class="k-val" id="supTransfer">0.00 ج.م</div></div>
-            <div class="kpi-item red"><div class="k-lbl">📒 آجل (مديونية)</div><div class="k-val" id="supCredit">0.00 ج.م</div></div>
+            <div class="kpi-item red"><div class="k-lbl">📒 آجل متبقي (مديونية)</div><div class="k-val" id="supCredit">0.00 ج.م</div></div>
             <div class="kpi-item amber"><div class="k-lbl">🧾 عدد الفواتير</div><div class="k-val" id="supCount">0</div></div>
         </div>
 
@@ -474,7 +605,7 @@
             <div class="card-title"><span>📊 إجماليات كل مورد</span></div>
             <div class="table-wrap">
                 <table>
-                    <thead><tr><th>اسم المورد</th><th>عدد الفواتير</th><th>كاش</th><th>انستا باي</th><th>آجل</th><th>الإجمالي (ج.م)</th></tr></thead>
+                    <thead><tr><th>اسم المورد</th><th>التليفون</th><th>الفواتير</th><th>كاش</th><th>انستا باي/تحويل</th><th>المتبقي آجل</th><th>الإجمالي (ج.م)</th></tr></thead>
                     <tbody id="supSummaryBody"><tr><td colspan="5" class="empty-row">جاري التحميل...</td></tr></tbody>
                 </table>
             </div>
@@ -486,6 +617,83 @@
                 <table>
                     <thead><tr><th>رقم</th><th>التاريخ</th><th>المورد</th><th>الدفع</th><th>الإجمالي</th><th>ملاحظات</th><th>تفاصيل</th></tr></thead>
                     <tbody id="supInvoicesBody"><tr><td colspan="7" class="empty-row">جاري التحميل...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================================================================== -->
+    <!-- 4. قسم المديونيات وسجل السداد (متزامن لحظياً مع برنامج الإدارة) -->
+    <!-- ================================================================== -->
+    <section id="secDebts" class="hidden">
+        <div class="card">
+            <div class="form-grid-3">
+                <div>
+                    <label>📌 نوع المديونية:</label>
+                    <select id="debtTypeFilter" onchange="renderDebtsViews()">
+                        <option value="ALL">الكل (آجل موردين + يدوي)</option>
+                        <option value="supplier_credit">🚚 آجل موردين</option>
+                        <option value="manual">✍️ بنود يدوية (Manual)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>📊 الحالة:</label>
+                    <select id="debtStatusFilter" onchange="renderDebtsViews()">
+                        <option value="ALL">الكل (مفتوحة ومسددة)</option>
+                        <option value="OPEN">🔴 مفتوحة / متبقي فقط</option>
+                        <option value="OVERDUE">🚨 متأخرة السداد فقط</option>
+                        <option value="DUE_SOON">⏰ متأخرة أو قريبة (3 أيام)</option>
+                        <option value="PAID">✅ مسددة بالكامل فقط</option>
+                    </select>
+                </div>
+                <div>
+                    <label>🔍 بحث بالاسم أو التليفون أو البيان:</label>
+                    <input type="text" id="debtSearch" placeholder="ابحث هنا..." oninput="renderDebtsViews()">
+                </div>
+            </div>
+            <button class="btn-refresh" id="btnRefreshDebts" onclick="loadDebtsData()">🔄 تحديث كشف المديونيات وسجل السداد</button>
+        </div>
+
+        <div id="debtOverdueAlert" class="alert-banner hidden">
+            <span id="debtOverdueAlertTxt">🚨 توجد مديونيات متأخرة السداد!</span>
+            <button class="btn-sm btn-red" onclick="$('debtStatusFilter').value='OVERDUE'; renderDebtsViews();">🔍 عرض المتأخرة فقط</button>
+        </div>
+
+        <div class="net-hero" style="background:#fef2f2;border-color:#fca5a5;">
+            <div class="nh-label" style="color:#991b1b;">📒 إجمالي المديونيات المتبقية حالياً</div>
+            <div class="nh-val" id="debtHeroVal" style="color:#b91c1c;">0.00 ج.م</div>
+            <div class="nh-sub" id="debtHeroSub">جاري التحميل...</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-item red" style="cursor:pointer;" onclick="$('debtStatusFilter').value='OVERDUE'; renderDebtsViews();" title="اضغط لعرض المديونيات المتأخرة فقط"><div class="k-lbl">🚨 متأخرة السداد</div><div class="k-val" id="debtOverdueVal">0.00 ج.م</div></div>
+            <div class="kpi-item amber"><div class="k-lbl">🚚 آجل موردين متبقي</div><div class="k-val" id="debtSupRem">0.00 ج.م</div></div>
+            <div class="kpi-item blue"><div class="k-lbl">✍️ بنود يدوية متبقية</div><div class="k-val" id="debtManRem">0.00 ج.م</div></div>
+            <div class="kpi-item green"><div class="k-lbl">✅ إجمالي المسدَّد</div><div class="k-val" id="debtTotalPaid">0.00 ج.م</div></div>
+            <div class="kpi-item purple"><div class="k-lbl">📋 مفتوحة / متأخرة</div><div class="k-val" id="debtOpenCnt">0</div></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>📒 كشف المديونيات وحالة السداد</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>النوع</th>
+                            <th>الجهة / المورد</th>
+                            <th>التليفون</th>
+                            <th>البيان</th>
+                            <th>الإجمالي</th>
+                            <th>المسدَّد</th>
+                            <th>المتبقي</th>
+                            <th>الاستحقاق</th>
+                            <th>الحالة</th>
+                            <th>الدفعات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="debtsTableBody"><tr><td colspan="11" class="empty-row">جاري التحميل...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -513,10 +721,14 @@ let activeMainTab = "sales";
 let salesMode = "day";
 let crmMode = "day";
 let supMode = "month";
+let expMode = "month";
 
+let expCache = [];
 let crmOrdersCache = [];
 let crmCustomersTotal = 0;
 let supInvoicesCache = [];
+let cloudDebtsCache = [];
+let cloudDebtPaymentsCache = [];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -563,14 +775,22 @@ async function supaGet(path) {
 
 function switchMainTab(tab) {
     activeMainTab = tab;
-    const map = { sales: ["secSales", "mTabSales"], crm: ["secCrm", "mTabCrm"], suppliers: ["secSuppliers", "mTabSuppliers"] };
+    const map = {
+        sales: ["secSales", "mTabSales"],
+        expenses: ["secExpenses", "mTabExpenses"],
+        crm: ["secCrm", "mTabCrm"],
+        suppliers: ["secSuppliers", "mTabSuppliers"],
+        debts: ["secDebts", "mTabDebts"]
+    };
     Object.entries(map).forEach(([k, [sec, btn]]) => {
         $(sec).classList.toggle("hidden", k !== tab);
         $(btn).classList.toggle("active", k === tab);
     });
     if (tab === "sales") loadBranchSales();
+    else if (tab === "expenses") loadExpensesData();
     else if (tab === "crm") loadCrmData();
     else if (tab === "suppliers") loadSuppliersData();
+    else if (tab === "debts") loadDebtsData();
 }
 
 function closeModal() { $("detailModal").style.display = "none"; }
@@ -710,6 +930,153 @@ async function loadBranchSales() {
     } finally {
         btn.disabled = false;
     }
+}
+
+
+// =========================================================================
+// 1.5 المصروفات (الفروع والمصنع الرئيسي)
+// =========================================================================
+function setExpMode(mode) {
+    expMode = mode;
+    $("expModeDay").classList.toggle("active", mode === "day");
+    $("expModeMonth").classList.toggle("active", mode === "month");
+    $("expModeAll").classList.toggle("active", mode === "all");
+    $("expDayWrap").classList.toggle("hidden", mode !== "day");
+    $("expMonthWrap").classList.toggle("hidden", mode !== "month");
+    $("expAllWrap").classList.toggle("hidden", mode !== "all");
+    loadExpensesData();
+}
+
+async function loadExpensesData() {
+    const btn = $("btnRefreshExp");
+    if (btn) btn.disabled = true;
+    try {
+        const branch = $("expBranchFilter").value;
+        let q = "select=*&order=expense_date.desc,id.desc&limit=3000";
+        let scopeLbl = "جميع المصروفات";
+
+        if (expMode === "day") {
+            const d = $("expDate").value || getLocalToday();
+            q += `&expense_date=eq.${d}`;
+            scopeLbl = `مصروفات يوم (${d})`;
+        } else if (expMode === "month") {
+            const ym = $("expMonth").value || getLocalToday().slice(0, 7);
+            const { start, end } = getMonthBounds(ym);
+            q += `&expense_date=gte.${start}&expense_date=lte.${end}`;
+            scopeLbl = `مصروفات شهر (${ym})`;
+        }
+        if (branch !== "ALL") {
+            q += `&branch_name=eq.${encodeURIComponent(branch)}`;
+            scopeLbl += ` — ${branch}`;
+        }
+
+        const rows = await supaGet(`cloud_branch_expenses?${q}`);
+        expCache = rows || [];
+        $("expHeroTitle").textContent = `💸 إجمالي المصروفات المعتمدة — ${scopeLbl}`;
+        renderExpensesViews();
+        setSyncStatus(true);
+    } catch (e) {
+        console.error(e);
+        setSyncStatus(false, e.message);
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+function renderExpensesViews() {
+    const stF = $("expStatusFilter").value;
+    const qTxt = ($("expSearch").value || "").trim().toLowerCase();
+
+    const filtered = (expCache || []).filter(e => {
+        const st = e.status || "pending";
+        if (stF !== "ALL" && st !== stF) return false;
+        if (qTxt) {
+            const hay = `${e.id} ${e.branch_name || ""} ${e.category || ""} ${e.description || ""} ${e.admin_notes || ""} ${e.payment_source || ""}`.toLowerCase();
+            if (!hay.includes(qTxt)) return false;
+        }
+        return true;
+    });
+
+    let appTot = 0, appCnt = 0, pendTot = 0, pendCnt = 0, rejTot = 0, rejCnt = 0;
+    let factoryApp = 0, branchesApp = 0;
+    const byBranch = {};
+    const byCat = {};
+
+    filtered.forEach(e => {
+        const amt = parseFloat(e.amount || 0);
+        const st = e.status || "pending";
+        const b = e.branch_name || "غير محدد";
+        const cat = e.category || "أخرى";
+
+        if (!byBranch[b]) byBranch[b] = { cnt: 0, app: 0, pend: 0, rej: 0 };
+        byBranch[b].cnt++;
+
+        if (st === "approved") {
+            appTot += amt; appCnt++;
+            byBranch[b].app += amt;
+            if (b === "المصنع الرئيسي") factoryApp += amt;
+            else branchesApp += amt;
+
+            if (!byCat[cat]) byCat[cat] = { cnt: 0, val: 0 };
+            byCat[cat].cnt++;
+            byCat[cat].val += amt;
+        } else if (st === "rejected") {
+            rejTot += amt; rejCnt++;
+            byBranch[b].rej += amt;
+        } else {
+            pendTot += amt; pendCnt++;
+            byBranch[b].pend += amt;
+        }
+    });
+
+    $("expHeroVal").textContent = `${fmt(appTot)} ج.م`;
+    $("expHeroSub").textContent = `معتمد: ${appCnt} بند • بانتظار الموافقة: ${pendCnt} (${fmt(pendTot)} ج.م) • مرفوض: ${rejCnt}`;
+    $("expPendVal").textContent = `${fmt(pendTot)} ج.م`;
+    $("expFactoryVal").textContent = `${fmt(factoryApp)} ج.م`;
+    $("expBranchesVal").textContent = `${fmt(branchesApp)} ج.م`;
+    $("expRejVal").textContent = `${fmt(rejTot)} ج.م`;
+    $("expCntVal").textContent = String(filtered.length);
+
+    const bRows = Object.entries(byBranch).sort((a, b) => b[1].app - a[1].app);
+    $("expByBranchBody").innerHTML = bRows.length
+        ? bRows.map(([bn, d]) => `<tr>
+            <td><b>${esc(bn)}</b></td>
+            <td>${d.cnt}</td>
+            <td style="color:#15803d;font-weight:800">${fmt(d.app)}</td>
+            <td style="color:#b45309;font-weight:700">${fmt(d.pend)}</td>
+            <td style="color:#b91c1c;font-weight:700">${fmt(d.rej)}</td>
+        </tr>`).join("")
+        : `<tr><td colspan="5" class="empty-row">لا توجد مصروفات في هذه الفترة</td></tr>`;
+
+    const cRows = Object.entries(byCat).sort((a, b) => b[1].val - a[1].val);
+    $("expByCatBody").innerHTML = cRows.length
+        ? cRows.map(([cat, d]) => `<tr>
+            <td><b>${esc(cat)}</b></td>
+            <td>${d.cnt}</td>
+            <td style="color:#c2410c;font-weight:800">${fmt(d.val)} ج.م</td>
+        </tr>`).join("")
+        : `<tr><td colspan="3" class="empty-row">لا توجد مصروفات معتمدة في هذه الفترة</td></tr>`;
+
+    $("expListBody").innerHTML = filtered.length
+        ? filtered.map(e => {
+            const st = e.status || "pending";
+            const badge = st === "approved"
+                ? `<span class="badge b-done">✅ معتمد</span>`
+                : (st === "rejected" ? `<span class="badge b-bad">❌ مرفوض</span>` : `<span class="badge b-prep">⏳ بانتظار الموافقة</span>`);
+            const decisionInfo = [e.approved_by ? `بواسطة: ${e.approved_by}` : "", e.approved_at || "", e.admin_notes || ""].filter(Boolean).join(" • ") || "-";
+            return `<tr>
+                <td><b>#${esc(e.id)}</b></td>
+                <td style="white-space:nowrap">${esc(e.expense_date || "")}</td>
+                <td><b>${esc(e.branch_name || "")}</b></td>
+                <td><b>${esc(e.category || "")}</b></td>
+                <td>${esc(e.description || "-")}</td>
+                <td><small>${esc(e.payment_source || "كاش من الدرج")}</small></td>
+                <td style="font-weight:800;color:#b91c1c;white-space:nowrap">${fmt(e.amount)} ج.م</td>
+                <td>${badge}</td>
+                <td><small>${esc(decisionInfo)}</small></td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="9" class="empty-row">لا توجد مصروفات مطابقة للفلتر الحالي</td></tr>`;
 }
 
 // =========================================================================
@@ -932,8 +1299,14 @@ async function loadSuppliersData() {
             $("supHeroTitle").textContent = "إجمالي جميع التوريدات المسجلة";
         }
 
-        const rows = await supaGet(`cloud_supplier_invoices?${q}`);
+        const [rows, debts, payments] = await Promise.all([
+            supaGet(`cloud_supplier_invoices?${q}`),
+            supaGet(`cloud_debts?select=*&order=id.desc&limit=2000`).catch(() => []),
+            supaGet(`cloud_debt_payments?select=*&order=id.asc&limit=4000`).catch(() => [])
+        ]);
         supInvoicesCache = rows || [];
+        cloudDebtsCache = debts || [];
+        cloudDebtPaymentsCache = payments || [];
 
         const prevSup = $("supNameFilter").value;
         const supNames = Array.from(new Set(supInvoicesCache.map(r => r.supplier_name || "غير محدد"))).sort();
@@ -954,29 +1327,108 @@ function renderSuppliersViews() {
     const supF = $("supNameFilter").value;
     const list = supInvoicesCache.filter(r => supF === "ALL" || (r.supplier_name || "غير محدد") === supF);
 
+    // ربط كل فاتورة آجل بسجل المديونية والدفعات المسددة في cloud_debts و cloud_debt_payments
+    const debtByInvId = {};
+    (cloudDebtsCache || []).forEach(d => {
+        if ((d.debt_type === "supplier_credit" || !d.debt_type) && d.source_invoice_id != null) {
+            debtByInvId[String(d.source_invoice_id)] = d;
+        }
+    });
+    const paysByDebtId = {};
+    (cloudDebtPaymentsCache || []).forEach(p => {
+        const k = String(p.local_debt_id);
+        if (!paysByDebtId[k]) paysByDebtId[k] = [];
+        paysByDebtId[k].push(p);
+    });
+
     let tot = 0, cash = 0, trf = 0, cred = 0;
     const bySup = {};
+    const invRowsHtml = [];
+
     list.forEach(inv => {
         const amt = parseFloat(inv.total_amount || 0);
         const pm = (inv.payment_method || "كاش").trim();
         const sn = inv.supplier_name || "غير محدد";
+        const sph = (inv.supplier_phone || "").trim();
+        const invKey = String(inv.local_invoice_id != null ? inv.local_invoice_id : inv.id);
         tot += amt;
-        const isCash = pm === "كاش" || pm.includes("نقد");
-        const isCred = pm === "آجل" || pm.includes("اجل");
-        if (isCash) cash += amt;
-        else if (isCred) cred += amt;
-        else trf += amt;
 
-        if (!bySup[sn]) bySup[sn] = { cnt: 0, cash: 0, trf: 0, cred: 0, tot: 0 };
+        if (!bySup[sn]) bySup[sn] = { phone: sph, cnt: 0, cash: 0, trf: 0, cred: 0, tot: 0 };
+        else if (sph && !bySup[sn].phone) bySup[sn].phone = sph;
         bySup[sn].cnt++;
         bySup[sn].tot += amt;
-        if (isCash) bySup[sn].cash += amt;
-        else if (isCred) bySup[sn].cred += amt;
-        else bySup[sn].trf += amt;
+
+        const linkedDebt = debtByInvId[invKey];
+        let payBadgeHtml = "";
+
+        if (linkedDebt) {
+            const rem = Math.max(0, parseFloat(linkedDebt.remaining_amount || 0));
+            const paid = Math.max(0, parseFloat(linkedDebt.paid_amount || 0));
+            const dPays = paysByDebtId[String(linkedDebt.local_debt_id)] || [];
+            let cPart = 0, tPart = 0;
+            if (dPays.length > 0) {
+                dPays.forEach(dp => {
+                    const da = parseFloat(dp.amount || 0);
+                    const dpm = (dp.payment_method || "كاش").trim();
+                    if (dpm.includes("كاش") || dpm.includes("نقد")) cPart += da;
+                    else tPart += da;
+                });
+            } else if (paid > 0) {
+                if (pm.includes("انستا") || pm.includes("تحويل")) tPart = paid;
+                else cPart = paid;
+            }
+            cash += cPart;
+            trf += tPart;
+            cred += rem;
+            bySup[sn].cash += cPart;
+            bySup[sn].trf += tPart;
+            bySup[sn].cred += rem;
+
+            if (rem <= 0.01) {
+                const mTxt = dPays.length ? Array.from(new Set(dPays.map(x => x.payment_method || "كاش"))).join(" + ") : pm.replace(" (مسدد آجل)", "");
+                payBadgeHtml = `<span class="badge b-done">✅ مسدد بالكامل (${esc(mTxt)})</span>`;
+            } else if (paid > 0) {
+                payBadgeHtml = `<span class="badge b-prep">🟡 جزئي (متبقي ${fmt(rem)})</span>`;
+            } else {
+                payBadgeHtml = `<span class="badge b-bad">🔴 آجل (مديونية)</span>`;
+            }
+        } else {
+            const isSettled = pm.includes("مسدد");
+            const isCash = pm === "كاش" || pm.includes("كاش") || pm.includes("نقد");
+            const isCred = !isSettled && (pm === "آجل" || pm.includes("اجل") || pm.includes("آجل"));
+
+            if (isSettled) {
+                if (isCash) { cash += amt; bySup[sn].cash += amt; }
+                else { trf += amt; bySup[sn].trf += amt; }
+                payBadgeHtml = `<span class="badge b-done">✅ ${esc(pm)}</span>`;
+            } else if (isCred) {
+                cred += amt;
+                bySup[sn].cred += amt;
+                payBadgeHtml = `<span class="badge b-bad">🔴 آجل</span>`;
+            } else if (isCash) {
+                cash += amt;
+                bySup[sn].cash += amt;
+                payBadgeHtml = `<span class="badge b-done">💵 ${esc(pm)}</span>`;
+            } else {
+                trf += amt;
+                bySup[sn].trf += amt;
+                payBadgeHtml = `<span class="badge b-new">📱 ${esc(pm)}</span>`;
+            }
+        }
+
+        invRowsHtml.push(`<tr>
+            <td><b>#${esc(inv.local_invoice_id || inv.id)}</b></td>
+            <td style="white-space:nowrap">${esc(inv.supply_date || "")}</td>
+            <td><b>${esc(sn)}</b>${sph ? `<br><small dir="ltr" style="color:#0369a1;font-weight:700">${esc(sph)}</small>` : ""}</td>
+            <td>${payBadgeHtml}</td>
+            <td style="font-weight:800;color:#b45309;white-space:nowrap">${fmt(amt)} ج.م</td>
+            <td><small>${esc(inv.notes || "-")}</small></td>
+            <td><button class="btn-sm btn-dark" onclick="showSupplierInvoiceDetails(${Number(inv.local_invoice_id || inv.id)})">👁️ الأصناف</button></td>
+        </tr>`);
     });
 
     $("supHeroVal").textContent = `${fmt(tot)} ج.م`;
-    $("supHeroSub").textContent = `عدد فواتير التوريد: ${list.length}`;
+    $("supHeroSub").textContent = `عدد فواتير التوريد: ${list.length} • المسدَّد: ${fmt(cash + trf)} ج.م • المتبقي آجل: ${fmt(cred)} ج.م`;
     $("supCash").textContent = `${fmt(cash)} ج.م`;
     $("supTransfer").textContent = `${fmt(trf)} ج.م`;
     if ($("supCredit")) $("supCredit").textContent = `${fmt(cred)} ج.م`;
@@ -986,25 +1438,192 @@ function renderSuppliersViews() {
     $("supSummaryBody").innerHTML = sRows.length
         ? sRows.map(([sn, d]) => `<tr>
             <td><b>${esc(sn)}</b></td>
+            <td dir="ltr" style="color:#0369a1;font-weight:700">${esc(d.phone || "-")}</td>
             <td>${d.cnt}</td>
             <td style="color:#15803d;font-weight:700">${fmt(d.cash)}</td>
             <td style="color:#1d4ed8;font-weight:700">${fmt(d.trf)}</td>
-            <td style="color:#b91c1c;font-weight:700">${fmt(d.cred)}</td>
+            <td style="color:${d.cred > 0.01 ? '#b91c1c' : '#15803d'};font-weight:800">${fmt(d.cred)}</td>
             <td style="font-weight:800;color:#92400e">${fmt(d.tot)} ج.م</td>
         </tr>`).join("")
-        : `<tr><td colspan="6" class="empty-row">لا توجد فواتير توريد في هذه الفترة</td></tr>`;
+        : `<tr><td colspan="7" class="empty-row">لا توجد فواتير توريد في هذه الفترة</td></tr>`;
 
-    $("supInvoicesBody").innerHTML = list.length
-        ? list.map(inv => `<tr>
-            <td><b>#${esc(inv.local_invoice_id || inv.id)}</b></td>
-            <td style="white-space:nowrap">${esc(inv.supply_date || "")}</td>
-            <td><b>${esc(inv.supplier_name || "")}</b></td>
-            <td>${esc(inv.payment_method || "كاش")}</td>
-            <td style="font-weight:800;color:#b45309;white-space:nowrap">${fmt(inv.total_amount)} ج.م</td>
-            <td><small>${esc(inv.notes || "-")}</small></td>
-            <td><button class="btn-sm btn-dark" onclick="showSupplierInvoiceDetails(${Number(inv.local_invoice_id || inv.id)})">👁️ الأصناف</button></td>
-        </tr>`).join("")
+    $("supInvoicesBody").innerHTML = invRowsHtml.length
+        ? invRowsHtml.join("")
         : `<tr><td colspan="7" class="empty-row">لا توجد فواتير مسجلة</td></tr>`;
+}
+
+// =========================================================================
+// 4. قسم المديونيات وسجل السداد
+// =========================================================================
+async function loadDebtsData() {
+    const btn = $("btnRefreshDebts");
+    if (btn) btn.disabled = true;
+    try {
+        const [debts, payments] = await Promise.all([
+            supaGet("cloud_debts?select=*&order=id.desc&limit=2000"),
+            supaGet("cloud_debt_payments?select=*&order=id.desc&limit=4000").catch(() => [])
+        ]);
+        cloudDebtsCache = debts || [];
+        cloudDebtPaymentsCache = payments || [];
+        renderDebtsViews();
+        setSyncStatus(true);
+    } catch (e) {
+        console.error(e);
+        setSyncStatus(false, e.message);
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+function classifyDebtDue(dueDateStr, status) {
+    const raw = String(dueDateStr || "").trim().slice(0, 10);
+    if (!raw || status === "paid" || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        return { bucket: "none", diff: null, label: raw || "-" };
+    }
+    const [dy, dm, dd] = raw.split("-").map(Number);
+    const dueMs = new Date(dy, dm - 1, dd).getTime();
+    const now = new Date();
+    const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const diff = Math.round((dueMs - todayMs) / 86400000);
+    if (diff < 0) return { bucket: "overdue", diff, label: `<span class="badge b-urgent">🚨 ${esc(raw)} (متأخرة ${Math.abs(diff)} يوم)</span>` };
+    if (diff === 0) return { bucket: "due_soon", diff: 0, label: `<span class="badge b-ship">⏰ ${esc(raw)} (مستحقة اليوم)</span>` };
+    if (diff <= 3) return { bucket: "due_soon", diff, label: `<span class="badge b-prep">⏰ ${esc(raw)} (خلال ${diff} يوم)</span>` };
+    return { bucket: "upcoming", diff, label: `<span style="white-space:nowrap;font-weight:700">${esc(raw)}</span>` };
+}
+
+function renderDebtsViews() {
+    const tf = $("debtTypeFilter").value;
+    const sf = $("debtStatusFilter").value;
+    const q = ($("debtSearch").value || "").trim().toLowerCase();
+
+    const all = cloudDebtsCache || [];
+    let totRem = 0, supRem = 0, manRem = 0, totPaid = 0, openCnt = 0;
+    let overdueRem = 0, overdueCnt = 0, soonCnt = 0;
+
+    const enriched = all.map(d => {
+        const st = d.status || "open";
+        const rem = st === "paid" ? 0 : Math.max(0, parseFloat(d.remaining_amount || 0));
+        const paid = Math.max(0, parseFloat(d.paid_amount || 0));
+        const dueInfo = classifyDebtDue(d.due_date, st);
+        totPaid += paid;
+        if (st !== "paid" && rem > 0.01) {
+            totRem += rem;
+            openCnt++;
+            if (d.debt_type === "supplier_credit") supRem += rem;
+            else manRem += rem;
+            if (dueInfo.bucket === "overdue") {
+                overdueRem += rem;
+                overdueCnt++;
+            } else if (dueInfo.bucket === "due_soon") {
+                soonCnt++;
+            }
+        }
+        return { d, dueInfo };
+    });
+
+    const rankMap = { overdue: 0, due_soon: 1, upcoming: 2, none: 3 };
+    enriched.sort((a, b) => {
+        const ap = (a.d.status || "open") === "paid" ? 1 : 0;
+        const bp = (b.d.status || "open") === "paid" ? 1 : 0;
+        if (ap !== bp) return ap - bp;
+        const ra = rankMap[a.dueInfo.bucket] ?? 3;
+        const rb = rankMap[b.dueInfo.bucket] ?? 3;
+        if (ra !== rb) return ra - rb;
+        const da = a.dueInfo.diff != null ? a.dueInfo.diff : 99999;
+        const db = b.dueInfo.diff != null ? b.dueInfo.diff : 99999;
+        if (da !== db) return da - db;
+        return Number(b.d.id || 0) - Number(a.d.id || 0);
+    });
+
+    const alertBox = $("debtOverdueAlert");
+    if (alertBox) {
+        if (overdueCnt > 0) {
+            alertBox.className = "alert-banner";
+            $("debtOverdueAlertTxt").textContent = `🚨 تنبيه: يوجد (${overdueCnt}) مديونية متأخرة السداد بإجمالي (${fmt(overdueRem)} ج.م)` + (soonCnt > 0 ? ` • و(${soonCnt}) قريبة الاستحقاق خلال 3 أيام` : "");
+        } else if (soonCnt > 0) {
+            alertBox.className = "alert-banner warn";
+            $("debtOverdueAlertTxt").textContent = `⏰ تنبيه: يوجد (${soonCnt}) مديونية مستحقة اليوم أو خلال 3 أيام.`;
+        } else {
+            alertBox.className = "alert-banner hidden";
+        }
+    }
+
+    $("debtHeroVal").textContent = `${fmt(totRem)} ج.م`;
+    $("debtHeroSub").textContent = `إجمالي البنود: ${all.length} • مفتوحة: ${openCnt} • متأخرة: ${overdueCnt} • مسددة بالكامل: ${all.length - openCnt}`;
+    if ($("debtOverdueVal")) $("debtOverdueVal").textContent = `${fmt(overdueRem)} ج.م (${overdueCnt})`;
+    $("debtSupRem").textContent = `${fmt(supRem)} ج.م`;
+    $("debtManRem").textContent = `${fmt(manRem)} ج.م`;
+    $("debtTotalPaid").textContent = `${fmt(totPaid)} ج.م`;
+    $("debtOpenCnt").textContent = `${openCnt} / ${overdueCnt}`;
+
+    const filtered = enriched.filter(({ d, dueInfo }) => {
+        const st = d.status || "open";
+        const dt = d.debt_type || "manual";
+        if (tf !== "ALL" && dt !== tf) return false;
+        if (sf === "OPEN" && st === "paid") return false;
+        if (sf === "OVERDUE" && (st === "paid" || dueInfo.bucket !== "overdue")) return false;
+        if (sf === "DUE_SOON" && (st === "paid" || (dueInfo.bucket !== "overdue" && dueInfo.bucket !== "due_soon"))) return false;
+        if (sf === "PAID" && st !== "paid") return false;
+        if (q && !`${d.party_name || ""} ${d.party_phone || ""} ${d.description || ""} ${d.notes || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+    });
+
+    $("debtsTableBody").innerHTML = filtered.length
+        ? filtered.map(({ d, dueInfo }) => {
+            const st = d.status || "open";
+            let badge;
+            if (st === "paid") badge = `<span class="badge b-done">✅ مسددة</span>`;
+            else if (dueInfo.bucket === "overdue") badge = `<span class="badge b-urgent">🚨 متأخرة</span>`;
+            else if (dueInfo.bucket === "due_soon") badge = `<span class="badge b-ship">⏰ قريبة</span>`;
+            else if (st === "partial") badge = `<span class="badge b-prep">🟡 سداد جزئي</span>`;
+            else badge = `<span class="badge b-bad">🔴 مفتوحة</span>`;
+
+            const rowCls = st !== "paid" ? (dueInfo.bucket === "overdue" ? "row-overdue" : (dueInfo.bucket === "due_soon" ? "row-soon" : "")) : "";
+            const typeLbl = d.debt_type === "supplier_credit" ? "🚚 آجل موردين" : "✍️ يدوي";
+            const lid = Number(d.local_debt_id != null ? d.local_debt_id : d.id);
+            return `<tr class="${rowCls}">
+                <td><b>#${esc(lid)}</b></td>
+                <td>${typeLbl}</td>
+                <td><b>${esc(d.party_name || "")}</b></td>
+                <td dir="ltr" style="color:#0369a1;font-weight:700">${esc(d.party_phone || "-")}</td>
+                <td>${esc(d.description || "-")}</td>
+                <td style="font-weight:700">${fmt(d.original_amount)}</td>
+                <td style="color:#15803d;font-weight:700">${fmt(d.paid_amount)}</td>
+                <td style="color:${parseFloat(d.remaining_amount || 0) > 0.01 ? '#b91c1c' : '#15803d'};font-weight:800">${fmt(d.remaining_amount)}</td>
+                <td>${dueInfo.label}</td>
+                <td>${badge}</td>
+                <td><button class="btn-sm btn-dark" onclick="showDebtPaymentsModal(${lid})">📜 الدفعات</button></td>
+            </tr>`;
+        }).join("")
+        : `<tr><td colspan="11" class="empty-row">لا توجد مديونيات مطابقة للفلتر الحالي</td></tr>`;
+}
+
+function showDebtPaymentsModal(localDebtId) {
+    const d = (cloudDebtsCache || []).find(x => Number(x.local_debt_id != null ? x.local_debt_id : x.id) === Number(localDebtId));
+    if (!d) return;
+    const pays = (cloudDebtPaymentsCache || []).filter(p => Number(p.local_debt_id) === Number(localDebtId));
+    const rows = pays.length
+        ? pays.map((p, i) => `<tr>
+            <td>${i + 1}</td>
+            <td style="white-space:nowrap">${esc(p.payment_date || "")}</td>
+            <td style="color:#15803d;font-weight:800">${fmt(p.amount)} ج.م</td>
+            <td>${esc(p.payment_method || "كاش")}</td>
+            <td>${esc(p.created_by || "-")}</td>
+            <td><small>${esc(p.notes || "-")}</small></td>
+        </tr>`).join("")
+        : `<tr><td colspan="6" class="empty-row">لم يتم تسجيل دفعات سداد بعد</td></tr>`;
+
+    $("modalTitle").textContent = `📜 سجل دفعات المديونية #${localDebtId} — ${d.party_name || ""}`;
+    $("modalBody").innerHTML = `
+        <div style="background:#f8fafc;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:0.88rem;line-height:1.8;">
+            <div><b>الجهة / المورد:</b> ${esc(d.party_name)} ${d.party_phone ? `• <span dir="ltr">${esc(d.party_phone)}</span>` : ""}</div>
+            <div><b>البيان:</b> ${esc(d.description || "-")}</div>
+            <div><b>الإجمالي:</b> ${fmt(d.original_amount)} ج.م • <b>المسدَّد:</b> <span style="color:#15803d;font-weight:800">${fmt(d.paid_amount)} ج.م</span> • <b>المتبقي:</b> <span style="color:#b91c1c;font-weight:800">${fmt(d.remaining_amount)} ج.م</span></div>
+        </div>
+        <div class="table-wrap">
+            <table><thead><tr><th>م</th><th>تاريخ السداد</th><th>المبلغ</th><th>الطريقة</th><th>بواسطة</th><th>ملاحظات</th></tr></thead><tbody>${rows}</tbody></table>
+        </div>`;
+    $("detailModal").style.display = "flex";
 }
 
 async function showSupplierInvoiceDetails(localInvId) {
@@ -1048,13 +1667,17 @@ window.onload = () => {
     $("crmMonth").value = ym;
     $("supDate").value = today;
     $("supMonth").value = ym;
+    $("expDate").value = today;
+    $("expMonth").value = ym;
     loadBranchSales();
 
     setInterval(() => {
         if (document.hidden) return;
         if (activeMainTab === "sales") loadBranchSales();
+        else if (activeMainTab === "expenses") loadExpensesData();
         else if (activeMainTab === "crm") loadCrmData();
         else if (activeMainTab === "suppliers") loadSuppliersData();
+        else if (activeMainTab === "debts") loadDebtsData();
     }, 45000);
 };
 </script>
